@@ -1,0 +1,9 @@
+Perceptive-UniLab
+Copyright 2026 Perceptive-UniLab Authors
+
+This product includes software developed as part of the UniLab project
+(https://github.com/Motphys/UniLab) and derivatives of InstinctMJ
+(https://github.com/project-instinct/InstinctMJ). The frozen low-level
+locomotion policy (policy.onnx, deploy.yaml) originates from the official
+unitree_rl_mjlab G1 velocity checkpoint and remains subject to its original
+license terms.

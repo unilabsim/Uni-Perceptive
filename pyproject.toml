@@ -1,0 +1,60 @@
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "perceptive-unilab"
+version = "0.1.0"
+description = "Perceptive G1 navigation (raycast obstacle avoidance) reproduction on UniLab with the frozen unitree ONNX low-level locomotion backend"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Perceptive-UniLab Authors" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    # The advance_physics hook and interactive.sim2sim/play_key_hook support
+    # merged in Motphys/UniLab#2592; switch to `unilab[mujoco,ray]>=1.6.0`
+    # once that release is published on PyPI.
+    "unilab[mujoco,ray,unirl] @ git+https://github.com/Motphys/UniLab",
+    "onnxruntime>=1.17",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+perceptive-rl = "perceptive_unilab.cli:main"
+
+[project.entry-points."unilab.tasks"]
+perceptive = "perceptive_unilab.tasks"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.14", "mypy>=1.16", "pyright>=1.1.408"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501", "N806", "E402", "F401", "N801", "F821", "E741", "N802", "N803", "N812"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+no_site_packages = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: long-running training or production backend tests"]
+addopts = "--tb=short -m 'not slow'"
+
+[tool.pyright]
+pythonVersion = "3.10"
+venvPath = "."
+venv = ".venv"
+include = ["src/perceptive_unilab"]
+reportMissingImports = "warning"
+reportMissingModuleSource = "none"

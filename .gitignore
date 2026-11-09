@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.pyright/
+
+# Training logs and checkpoints: checkpoints ship as GitHub release assets,
+# never in git.
+logs/
+outputs/
+*.pt
+*.onnx.data
+
+# Local data
+.cache/
+data/
