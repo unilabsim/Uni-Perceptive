@@ -45,7 +45,7 @@ import numpy as np
 import torch
 
 import unilab.scripts.play_interactive as play_interactive_module
-from perceptive_unilab.tasks.navigation.ray_observation import HEIGHT, WIDTH, NormalizedRayScan
+from uniperceptive.tasks.navigation.ray_observation import HEIGHT, WIDTH, NormalizedRayScan
 
 
 class _RayProbe:

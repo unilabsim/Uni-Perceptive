@@ -14,30 +14,30 @@ env:
     entity_assets:
       - name: floor
         source:
-          model_file: src/perceptive_unilab/assets/robots/g1/navigation_unitree/floor_entity.xml
+          model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/floor_entity.xml
         kind: rigid
         root_mode: fixed
       - name: robot
         source:
-          model_file: src/perceptive_unilab/assets/robots/g1/navigation_unitree/g1.xml
+          model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/g1.xml
         root_mode: floating
         initial_state:
           position: [0.0, 0.0, 0.8]
           quaternion: [1.0, 0.0, 0.0, 0.0]
       - name: obstacle_0
         source:
-          model_file: src/perceptive_unilab/assets/robots/g1/navigation_unitree/obstacle_box_entity_0.xml
+          model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/obstacle_box_entity_0.xml
         root_mode: kinematic
       - name: obstacle_1
         source:
-          model_file: src/perceptive_unilab/assets/robots/g1/navigation_unitree/obstacle_box_entity_1.xml
+          model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/obstacle_box_entity_1.xml
         root_mode: kinematic
       - name: obstacle_2
         source:
-          model_file: src/perceptive_unilab/assets/robots/g1/navigation_unitree/obstacle_box_entity_2.xml
+          model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/obstacle_box_entity_2.xml
         root_mode: kinematic
     fragment_files:
-      - src/perceptive_unilab/assets/robots/g1/navigation_unitree/navigation_sensors.xml
+      - src/uniperceptive/assets/robots/g1/navigation_unitree/navigation_sensors.xml
     entities:
       floor:
         physical_entity: floor
@@ -160,16 +160,16 @@ env:
       enable_corruption: false
       terms:
         goal:
-          func: perceptive_unilab.tasks.navigation.mdp.goal
+          func: uniperceptive.tasks.navigation.mdp.goal
         base_ang_vel:
-          func: perceptive_unilab.tasks.navigation.mdp.base_ang_vel_body
+          func: uniperceptive.tasks.navigation.mdp.base_ang_vel_body
         projected_gravity:
-          func: perceptive_unilab.tasks.navigation.mdp.projected_gravity_body
+          func: uniperceptive.tasks.navigation.mdp.projected_gravity_body
         previous_action:
           func: unilab.envs.mdp.last_action
           params: {action_name: navigation}
         forward_scan:
-          func: perceptive_unilab.tasks.navigation.ray_observation.NormalizedRayScan
+          func: uniperceptive.tasks.navigation.ray_observation.NormalizedRayScan
           params:
             ray_pattern:
               _target_: unilab.envs.mdp.ray_observation.RayPatternCfg
@@ -193,16 +193,16 @@ env:
     critic:
       terms:
         goal:
-          func: perceptive_unilab.tasks.navigation.mdp.goal
+          func: uniperceptive.tasks.navigation.mdp.goal
         base_ang_vel:
-          func: perceptive_unilab.tasks.navigation.mdp.base_ang_vel_body
+          func: uniperceptive.tasks.navigation.mdp.base_ang_vel_body
         projected_gravity:
-          func: perceptive_unilab.tasks.navigation.mdp.projected_gravity_body
+          func: uniperceptive.tasks.navigation.mdp.projected_gravity_body
         previous_action:
           func: unilab.envs.mdp.last_action
           params: {action_name: navigation}
         forward_scan:
-          func: perceptive_unilab.tasks.navigation.ray_observation.NormalizedRayScan
+          func: uniperceptive.tasks.navigation.ray_observation.NormalizedRayScan
           params:
             ray_pattern:
               _target_: unilab.envs.mdp.ray_observation.RayPatternCfg
@@ -225,7 +225,7 @@ env:
                 up: [0.25881904510252074, 0.0, 0.9659258262890683]
   actions:
     navigation:
-      _target_: perceptive_unilab.tasks.navigation.manager_terms.NavigationActionCfg
+      _target_: uniperceptive.tasks.navigation.manager_terms.NavigationActionCfg
       entity_name: robot
       stage: 1
       checkpoint: ""
@@ -236,17 +236,17 @@ env:
   commands: {}
   events:
     reset_robot_to_stand:
-      func: perceptive_unilab.tasks.navigation.mdp.reset_robot_to_stand
+      func: uniperceptive.tasks.navigation.mdp.reset_robot_to_stand
       mode: reset
   terminations:
     success:
-      func: perceptive_unilab.tasks.navigation.mdp.navigation_outcome
+      func: uniperceptive.tasks.navigation.mdp.navigation_outcome
       params: {kind: success}
     collision:
-      func: perceptive_unilab.tasks.navigation.mdp.navigation_outcome
+      func: uniperceptive.tasks.navigation.mdp.navigation_outcome
       params: {kind: collision}
     fall:
-      func: perceptive_unilab.tasks.navigation.mdp.navigation_outcome
+      func: uniperceptive.tasks.navigation.mdp.navigation_outcome
       params: {kind: fall}
     time_out:
       func: unilab.envs.mdp.time_out
@@ -256,26 +256,26 @@ env:
 
 reward:
   progress:
-    func: perceptive_unilab.tasks.navigation.mdp.navigation_reward
+    func: uniperceptive.tasks.navigation.mdp.navigation_reward
     weight: 2.0
     params: {kind: progress}
   success:
-    func: perceptive_unilab.tasks.navigation.mdp.navigation_reward
+    func: uniperceptive.tasks.navigation.mdp.navigation_reward
     weight: 10.0
     params: {kind: success}
   collision:
-    func: perceptive_unilab.tasks.navigation.mdp.navigation_reward
+    func: uniperceptive.tasks.navigation.mdp.navigation_reward
     weight: -10.0
     params: {kind: collision}
   fall:
-    func: perceptive_unilab.tasks.navigation.mdp.navigation_reward
+    func: uniperceptive.tasks.navigation.mdp.navigation_reward
     weight: -10.0
     params: {kind: fall}
   time:
-    func: perceptive_unilab.tasks.navigation.mdp.navigation_reward
+    func: uniperceptive.tasks.navigation.mdp.navigation_reward
     weight: -0.1
     params: {kind: time}
   smoothness:
-    func: perceptive_unilab.tasks.navigation.mdp.navigation_reward
+    func: uniperceptive.tasks.navigation.mdp.navigation_reward
     weight: -0.05
     params: {kind: smoothness}

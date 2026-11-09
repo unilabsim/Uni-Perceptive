@@ -37,12 +37,12 @@ from unilab.envs.mdp.actions.actions import JointPositionActionCfg
 from unilab.utils.math import quat_apply_inverse
 from unilab.managers.action_manager import ActionTerm, ActionTermCfg
 from unilab.managers.manager_base import ManagerTermBaseCfg
-from perceptive_unilab.tasks.navigation.mdp import read_obstacle_contacts
-from perceptive_unilab.tasks.navigation.low_level import (
+from uniperceptive.tasks.navigation.mdp import read_obstacle_contacts
+from uniperceptive.tasks.navigation.low_level import (
     OFFICIAL_JOINT_ORDER,
     UnitreeOnnxLocomotion,
 )
-from perceptive_unilab.tasks.navigation.ray_observation import (
+from uniperceptive.tasks.navigation.ray_observation import (
     NormalizedRayScan,
     clearer_side_speed,
     forward_blocked,
@@ -614,7 +614,7 @@ def make_navigation_env(
         )
     # Cold path: rewrite repo-relative package asset paths onto the checkout
     # or installed package location before validation materializes the scene.
-    from perceptive_unilab.assets import prepare_task_config
+    from uniperceptive.assets import prepare_task_config
 
     prepare_task_config(cfg)
     if isinstance(num_envs, bool) or not isinstance(num_envs, int) or num_envs <= 0:

@@ -16,7 +16,7 @@ _RESERVED_OVERRIDES = {"algo", "task", "training.sim_backend", "training.play_on
 
 
 def _config_dir(algo: str) -> Path:
-    resource = files("perceptive_unilab").joinpath("conf").joinpath(algo).joinpath("task")
+    resource = files("uniperceptive").joinpath("conf").joinpath(algo).joinpath("task")
     return Path(str(resource))
 
 
@@ -75,7 +75,7 @@ def build_command(
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="perceptive-rl")
+    parser = argparse.ArgumentParser(prog="uniperceptive")
     commands = parser.add_subparsers(dest="mode", required=True)
     for mode in ("train", "eval"):
         command = commands.add_parser(mode)

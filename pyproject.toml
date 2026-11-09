@@ -3,13 +3,13 @@ requires = ["uv_build>=0.12.1,<0.13"]
 build-backend = "uv_build"
 
 [project]
-name = "perceptive-unilab"
+name = "uniperceptive"
 version = "0.1.0"
 description = "Perceptive G1 navigation (raycast obstacle avoidance) reproduction on UniLab with the frozen unitree ONNX low-level locomotion backend"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-authors = [{ name = "Perceptive-UniLab Authors" }]
+authors = [{ name = "UniPerceptive Authors" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
     # The advance_physics hook and interactive.sim2sim/play_key_hook support
@@ -21,10 +21,10 @@ dependencies = [
 ]
 
 [project.scripts]
-perceptive-rl = "perceptive_unilab.cli:main"
+uniperceptive = "uniperceptive.cli:main"
 
 [project.entry-points."unilab.tasks"]
-perceptive = "perceptive_unilab.tasks"
+uniperceptive = "uniperceptive.tasks"
 
 [dependency-groups]
 dev = ["pytest>=8.0", "ruff>=0.14", "mypy>=1.16", "pyright>=1.1.408"]
@@ -55,6 +55,6 @@ addopts = "--tb=short -m 'not slow'"
 pythonVersion = "3.10"
 venvPath = "."
 venv = ".venv"
-include = ["src/perceptive_unilab"]
+include = ["src/uniperceptive"]
 reportMissingImports = "warning"
 reportMissingModuleSource = "none"

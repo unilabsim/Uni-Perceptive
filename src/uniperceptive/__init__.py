@@ -1,4 +1,4 @@
-"""Perceptive-UniLab: G1 perceptive navigation (raycast obstacle avoidance) on UniLab.
+"""UniPerceptive: G1 perceptive navigation (raycast obstacle avoidance) on UniLab.
 
 Independent downstream reproduction of InstinctMJ's
 ``Instinct-G1-RayCaster-Obstacle-Avoidance-Unitree-v0`` on the UniLab

@@ -3,7 +3,7 @@
 Checkpoints trained while the navigation task lived in ``unilab.tasks.navigation``
 snapshot Hydra ``func``/``_target_`` import paths under the core namespace. The
 sim2sim contract compares those strings verbatim, so playing such a checkpoint
-against the ``perceptive_unilab`` owner tree fails the strict preflight even
+against the ``uniperceptive`` owner tree fails the strict preflight even
 though the task code is semantically identical.
 
 This tool rewrites the module paths inside ``run_config.json`` (both the
@@ -12,7 +12,7 @@ observation shapes, and registry names are untouched.
 
 Usage::
 
-    uv run perceptive-migrate-run logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<run-dir>
+    uv run uniperceptive-migrate-run logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<run-dir>
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import json
 from pathlib import Path
 
 _LEGACY_PREFIX = "unilab.tasks.navigation."
-_DOWNSTREAM_PREFIX = "perceptive_unilab.tasks.navigation."
+_DOWNSTREAM_PREFIX = "uniperceptive.tasks.navigation."
 
 
 def _rewrite(value):
@@ -42,15 +42,15 @@ def migrate_run_config(run_dir: Path) -> bool:
     payload = json.loads(path.read_text())
     migrated = _rewrite(payload)
     if migrated == payload:
-        print(f"[migrate] {path}: already on perceptive_unilab module paths")
+        print(f"[migrate] {path}: already on uniperceptive module paths")
         return False
     path.write_text(json.dumps(migrated, indent=2) + "\n")
-    print(f"[migrate] {path}: rewrote unilab.tasks.navigation -> perceptive_unilab.tasks.navigation")
+    print(f"[migrate] {path}: rewrote unilab.tasks.navigation -> uniperceptive.tasks.navigation")
     return True
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="perceptive-migrate-run")
+    parser = argparse.ArgumentParser(prog="uniperceptive-migrate-run")
     parser.add_argument("run_dirs", nargs="+", type=Path)
     args = parser.parse_args(argv)
     for run_dir in args.run_dirs:

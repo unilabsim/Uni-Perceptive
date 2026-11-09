@@ -2,7 +2,7 @@
 
 Robot XML, meshes, textures, and the frozen ONNX low-level policy are package
 assets in this repository. This module rewrites the repo-relative asset paths
-declared in the Hydra owner YAML (``src/perceptive_unilab/assets/...``) onto
+declared in the Hydra owner YAML (``src/uniperceptive/assets/...``) onto
 real filesystem locations: the checkout when running from the repository root,
 otherwise the installed package directory. It is deliberately called only from
 the environment factory; step/reset never touch asset metadata.
@@ -27,12 +27,12 @@ _PATH_FIELD_NAMES = frozenset(
     }
 )
 
-_ASSET_PREFIX = "src/perceptive_unilab/assets/"
+_ASSET_PREFIX = "src/uniperceptive/assets/"
 
 
 def _package_asset_root() -> Path:
-    """Filesystem path of the packaged ``perceptive_unilab/assets`` tree."""
-    with as_file(files("perceptive_unilab").joinpath("assets")) as resource:
+    """Filesystem path of the packaged ``uniperceptive/assets`` tree."""
+    with as_file(files("uniperceptive").joinpath("assets")) as resource:
         return Path(resource).resolve()
 
 
@@ -65,7 +65,7 @@ def _resolve_path_value(value: str | Sequence[str]) -> str | list[str]:
     packaged = _package_asset_root() / relative
     if packaged.is_file():
         return str(packaged)
-    raise FileNotFoundError(f"perceptive_unilab asset not found: {path_value}")
+    raise FileNotFoundError(f"uniperceptive asset not found: {path_value}")
 
 
 def _resolve_paths(value: Any) -> None:
@@ -86,7 +86,7 @@ def _resolve_paths(value: Any) -> None:
 
 
 def prepare_task_config(cfg: Any) -> None:
-    """Resolve all perceptive_unilab-owned scene and fragment paths in *cfg*."""
+    """Resolve all uniperceptive-owned scene and fragment paths in *cfg*."""
     _resolve_paths(cfg)
 
 
