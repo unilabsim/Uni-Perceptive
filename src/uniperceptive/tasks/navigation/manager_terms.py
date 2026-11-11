@@ -60,6 +60,21 @@ _GLF_KEY_RIGHT, _GLF_KEY_LEFT, _GLF_KEY_DOWN, _GLF_KEY_UP = 262, 263, 264, 265
 _HIGH_LEVEL_PERIOD = 0.1  # seconds; the cadence the residual policy trained on
 
 
+@dataclass
+class _RayLine:
+    """Straight ray segment. Module-level so playback can pickle it to render workers.
+
+    Duck-typed like ``DebugPrimitive`` (``kind="line"``). The interactive viewer
+    and the offline renderer both draw it as a connector with no arrowhead.
+    """
+
+    kind: str = "line"
+    pos: tuple = (0.0, 0.0, 0.0)
+    quat: tuple | None = None
+    size: tuple = ()
+    rgba: tuple = (0.5, 0.7, 1.0, 0.18)
+
+
 @dataclass(kw_only=True)
 class NavigationActionCfg(ActionTermCfg):
     """Configuration for the two-rate residual navigation action term."""
@@ -200,28 +215,16 @@ class NavigationAction(ActionTerm):
         """
         if not self.cfg.log_goal:
             return None
-        from dataclasses import dataclass
-
         import numpy as np
         from unisim.backend.base import DebugPrimitive
         from unilab.visualization.debug_primitives import quat_from_z_axis
-
-        @dataclass
-        class _LineSegment:
-            """Duck-typed line primitive (no arrowhead); native-viewer only."""
-
-            kind: str = "line"
-            pos: tuple = (0.0, 0.0, 0.0)
-            quat: tuple | None = None
-            size: tuple = ()
-            rgba: tuple = (0.5, 0.7, 1.0, 0.18)
 
         def _line(start, end, rgba):
             delta = np.asarray(end, dtype=np.float64) - np.asarray(start, dtype=np.float64)
             length = float(np.linalg.norm(delta))
             if length < 1e-6:
                 return None
-            return _LineSegment(
+            return _RayLine(
                 pos=tuple(float(v) for v in start),
                 quat=quat_from_z_axis(delta),
                 size=(length,),
