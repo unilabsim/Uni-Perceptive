@@ -122,6 +122,17 @@ CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
 
 `training.play_only=true` 会在 checkpoint 旁边写出 `play_video.mp4`，不打开窗口。
 
+加上这两个参数，视频里会画出红色目标点和躯干射线的命中。只开 `show_rays`、不开 `log_goal` 时，射线不会画：
+
+```bash
+CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
+  --algo ppo --task g1_navigation_raycast_unitree --sim mujoco -- \
+  training.play_only=true training.play_steps=400 \
+  algo.load_run=2026-11-04_04-08-58_mujoco algo.checkpoint=4500 \
+  env.actions.navigation.log_goal=true \
+  env.actions.navigation.show_rays=true
+```
+
 这个任务还住在 UniLab 里面时训练的 run，快照里的 import 路径是 `unilab.tasks.navigation`。回放前改写一次：
 
 ```bash

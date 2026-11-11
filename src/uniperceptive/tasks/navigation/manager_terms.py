@@ -60,21 +60,6 @@ _GLF_KEY_RIGHT, _GLF_KEY_LEFT, _GLF_KEY_DOWN, _GLF_KEY_UP = 262, 263, 264, 265
 _HIGH_LEVEL_PERIOD = 0.1  # seconds; the cadence the residual policy trained on
 
 
-@dataclass
-class _RayLine:
-    """Straight ray segment. Module-level so playback can pickle it to render workers.
-
-    Duck-typed like ``DebugPrimitive`` (``kind="line"``). The interactive viewer
-    and the offline renderer both draw it as a connector with no arrowhead.
-    """
-
-    kind: str = "line"
-    pos: tuple = (0.0, 0.0, 0.0)
-    quat: tuple | None = None
-    size: tuple = ()
-    rgba: tuple = (0.5, 0.7, 1.0, 0.18)
-
-
 @dataclass(kw_only=True)
 class NavigationActionCfg(ActionTermCfg):
     """Configuration for the two-rate residual navigation action term."""
@@ -207,11 +192,10 @@ class NavigationAction(ActionTerm):
     def playback_debug_overlay_getter(self):
         """Per-frame playback overlay: goal marker and forward rays.
 
-        Ports InstinctMJ's ``NavigationAction.debug_vis`` (goal sphere) and the
-        mjlab scanner ``show_rays`` visualization: only hit rays render, as a
-        short green line to their hit point plus a small endpoint dot; miss
-        rays draw nothing. Primitives are
-        environment local (the renderer applies grid offsets).
+        Goal spheres and hit rays are ``DebugPrimitive`` values so both the
+        interactive viewer and the offline video renderer can draw them. Only
+        hit rays render, as a green arrow to the hit plus a small endpoint
+        dot; misses draw nothing. Poses are environment local.
         """
         if not self.cfg.log_goal:
             return None
@@ -224,7 +208,8 @@ class NavigationAction(ActionTerm):
             length = float(np.linalg.norm(delta))
             if length < 1e-6:
                 return None
-            return _RayLine(
+            return DebugPrimitive(
+                kind="arrow",
                 pos=tuple(float(v) for v in start),
                 quat=quat_from_z_axis(delta),
                 size=(length,),

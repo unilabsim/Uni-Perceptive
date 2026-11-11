@@ -122,6 +122,17 @@ CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
 
 `training.play_only=true` writes `play_video.mp4` next to the checkpoint and does not open a window.
 
+Add these overrides to draw the red goal marker and the torso ray hits in that video. `show_rays` draws nothing unless `log_goal` is also set:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
+  --algo ppo --task g1_navigation_raycast_unitree --sim mujoco -- \
+  training.play_only=true training.play_steps=400 \
+  algo.load_run=2026-11-04_04-08-58_mujoco algo.checkpoint=4500 \
+  env.actions.navigation.log_goal=true \
+  env.actions.navigation.show_rays=true
+```
+
 Runs trained while this task still lived inside UniLab snapshot the import path `unilab.tasks.navigation`. Rewrite that path once, then play:
 
 ```bash
