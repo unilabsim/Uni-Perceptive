@@ -16,6 +16,7 @@ dependencies = [
     # merged in Motphys/UniLab#2592; switch to `unilab[mujoco,ray]>=1.6.0`
     # once that release is published on PyPI.
     "unilab[mujoco,ray,unirl] @ git+https://github.com/Motphys/UniLab",
+    "onnx>=1.17",
     "onnxruntime>=1.17",
     "PyYAML>=6.0",
 ]

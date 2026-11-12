@@ -52,6 +52,8 @@ _OBSTACLE_CONTACT_SENSORS = tuple(
     for geom in _ROBOT_COLLISION_GEOMS
     for field in ("found", "force")
 )
+_FOUND_SENSORS = _OBSTACLE_CONTACT_SENSORS[0::2]
+_FORCE_SENSORS = _OBSTACLE_CONTACT_SENSORS[1::2]
 
 
 def controller(env: ManagerBasedRlEnv):
@@ -98,14 +100,10 @@ def read_obstacle_contacts(env: ManagerBasedRlEnv) -> torch.Tensor:
     values = env.scene.read_plan.sensor_tensor_views(
         env.scene["robot"], _OBSTACLE_CONTACT_SENSORS
     ).values
-    hit = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
-    for index in range(3):
-        for geom in _ROBOT_COLLISION_GEOMS:
-            found = values[f"obstacle_contact_{index}_{geom}_found"]
-            force = values[f"obstacle_contact_{index}_{geom}_force"]
-            hit |= (found.reshape(env.num_envs, -1) > 0.5).any(-1)
-            hit |= force.reshape(env.num_envs, -1).norm(dim=-1) > 1e-6
-    return hit
+    num_envs = env.num_envs
+    found = torch.cat([values[name].reshape(num_envs, -1) for name in _FOUND_SENSORS], dim=-1)
+    force = torch.stack([values[name].reshape(num_envs, -1) for name in _FORCE_SENSORS], dim=1)
+    return (found > 0.5).any(-1) | (force.norm(dim=-1) > 1e-6).any(-1)
 
 
 class navigation_outcome(ManagerTermBase):

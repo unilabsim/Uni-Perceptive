@@ -52,6 +52,7 @@ class UnitreeOnnxLocomotion(nn.Module):
 
     def __init__(self, checkpoint: str | None = None, device: str = "cpu"):
         super().__init__()
+        import onnx
         import onnxruntime as ort
 
         onnx_path = Path(checkpoint).expanduser().resolve() if checkpoint else DEFAULT_ONNX
@@ -80,7 +81,20 @@ class UnitreeOnnxLocomotion(nn.Module):
             )
         if self.default_joint_pos.shape != (29,):
             raise ValueError("deploy.yaml default_joint_pos must contain 29 values")
-        self.session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+        # The released graph fixes the leading dimension at 1; relax it so one
+        # session call covers every environment.
+        model = onnx.load(str(onnx_path))
+        for value in (*model.graph.input, *model.graph.output):
+            value.type.tensor_type.shape.dim[0].dim_param = "batch"
+        # A single non-spinning thread keeps ONNX Runtime from contending with
+        # the MuJoCo physics thread pool between ticks.
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 1
+        options.inter_op_num_threads = 1
+        options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        self.session = ort.InferenceSession(
+            model.SerializeToString(), options, providers=["CPUExecutionProvider"]
+        )
         self.input_name = self.session.get_inputs()[0].name
         self.fingerprint = {"onnx_sha256": _sha256(onnx_path), "deploy_sha256": _sha256(deploy_path)}
         self.onnx_path = onnx_path
@@ -138,10 +152,7 @@ class UnitreeOnnxLocomotion(nn.Module):
         rows = observation.detach().cpu().numpy().astype(np.float32)
         if rows.ndim == 1:
             rows = rows[None, :]
-        # The released graph fixes the leading dimension at 1.
-        raw = np.stack(
-            [self.session.run(None, {self.input_name: row[None, :]})[0][0] for row in rows]
-        )
+        raw = self.session.run(None, {self.input_name: rows})[0]
         return torch.as_tensor(raw, dtype=observation.dtype, device=observation.device)
 
 

@@ -10,6 +10,7 @@ maximum; ``NormalizedRayScan`` keeps that contract on top of ``RayScan``.
 from __future__ import annotations
 
 import math
+import weakref
 from typing import TYPE_CHECKING, Any
 
 import torch
@@ -28,6 +29,13 @@ PITCH_DOWN_DEG = 15.0
 FRONT_ROWS = slice(9, 14)
 FRONT_COLS = slice(8, 24)
 BLOCK_DISTANCE = 0.8
+
+# Per-env raw traces keyed by the scan pattern repr, valid for one
+# (common_step_counter, reset) window. Policy and critic groups declare the same
+# pattern, so they share one caster pass per observation round.
+_SHARED_TRACES: weakref.WeakKeyDictionary[Any, dict[str, tuple[int, torch.Tensor]]] = (
+    weakref.WeakKeyDictionary()
+)
 
 
 def make_forward_scan_pattern() -> RayPatternCfg:
@@ -72,9 +80,6 @@ class NormalizedRayScan(RayScan):
     matching InstinctMJ's ``forward_scan(...)['ray_observation']``.
     """
 
-    _trace_cache_counter: int = -1
-    _trace_cache: torch.Tensor | None = None
-
     def __call__(
         self,
         env: ManagerBasedRlEnv,
@@ -91,20 +96,22 @@ class NormalizedRayScan(RayScan):
         env: ManagerBasedRlEnv,
         ray_pattern: RayPatternCfg | None = None,
     ) -> torch.Tensor:
-        """Trace at most once per env step and share the raw result.
+        """Trace at most once per env step and pattern, and share the raw result.
 
-        The navigation action term's obstacle rule and the policy observation
-        read the same step's scan without a second caster pass.
+        Instances whose pattern repr matches (the policy and critic groups) read
+        the same caster pass. Any reset drops the env's shared traces because
+        reset rows have moved.
         """
         counter = getattr(env, "common_step_counter", None)
-        if isinstance(counter, int) and self._trace_cache_counter == counter:
-            assert self._trace_cache is not None
-            return self._trace_cache
+        shared = _SHARED_TRACES.setdefault(env, {})
+        key = repr(self.ray_pattern)
+        cached = shared.get(key)
+        if isinstance(counter, int) and cached is not None and cached[0] == counter:
+            return cached[1]
         raw = super().__call__(env, ray_pattern)
         distances = raw[..., 0] if raw.ndim == 3 else raw
         if isinstance(counter, int):
-            self._trace_cache_counter = counter
-            self._trace_cache = distances
+            shared[key] = (counter, distances)
         return distances
 
     def raw_distances(self, env: ManagerBasedRlEnv) -> torch.Tensor:
@@ -139,9 +146,8 @@ class NormalizedRayScan(RayScan):
         return origins, endpoints
 
     def reset(self, env_ids: torch.Tensor | slice | None = None) -> None:
-        """Retain caster state; drop the per-step trace cache."""
-        self._trace_cache = None
-        self._trace_cache_counter = -1
+        """Retain caster state; drop the env's shared traces."""
+        _SHARED_TRACES.pop(self._env, None)
         super().reset(env_ids)
 
 
