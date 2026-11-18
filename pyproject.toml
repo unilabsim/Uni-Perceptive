@@ -14,8 +14,14 @@ requires-python = ">=3.10,<3.14"
 dependencies = [
     # The advance_physics hook and interactive.sim2sim/play_key_hook support
     # merged in Motphys/UniLab#2592; switch to `unilab[mujoco,ray]>=1.6.0`
-    # once that release is published on PyPI.
-    "unilab[mujoco,ray,unirl] @ git+https://github.com/Motphys/UniLab",
+    # once that release is published on PyPI. During mjwarp bring-up the
+    # [tool.uv.sources] block below pins this to the local UniLab checkout
+    # (branch fix/device-resident-packet-per-field-axes); upstream it is
+    # git+https://github.com/Motphys/UniLab.
+    "unilab[mujoco,mjwarp,ray,unirl]>=1.5.9",
+    # Declared directly so the [tool.uv.sources] path override below applies;
+    # the version stays aligned with unilab's own unisim-core pin.
+    "unisim-core==2.7.1",
     "onnx>=1.17",
     "onnxruntime>=1.17",
     "PyYAML>=6.0",
@@ -23,6 +29,13 @@ dependencies = [
 
 [project.scripts]
 uniperceptive = "uniperceptive.cli:main"
+
+# Development overrides: resolve unilab / unisim-core from the local
+# checkouts that carry the mjwarp backend fixes (packed-reset mocap writes and
+# per-field packet body axes). Revert both to upstream once merged.
+[tool.uv.sources]
+unisim-core = { path = "/home/zhong/unisim", editable = true }
+unilab = { path = "/home/zhong/UniLab", editable = true }
 
 [project.entry-points."unilab.tasks"]
 uniperceptive = "uniperceptive.tasks"

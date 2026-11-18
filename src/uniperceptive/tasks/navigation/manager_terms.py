@@ -541,12 +541,15 @@ class NavigationManagerBasedEnv(_ConcreteManagerBasedRlEnv):
         read_plan = self.scene.read_plan
         assert read_plan is not None
         timing: dict[str, float] = {}
+        completion = None
 
         def _chunk() -> None:
+            nonlocal completion
             result = self.backend.step_tensor(ctrl, term.low_substeps)
             if result is not None:
                 for name, value in result.get("timing", {}).items():
                     timing[name] = timing.get(name, 0.0) + value
+                completion = result.get("completion", completion)
             read_plan.invalidate()
             read_plan.refresh()
             term.obstacle_contact.logical_or_(read_obstacle_contacts(self))
@@ -555,7 +558,9 @@ class NavigationManagerBasedEnv(_ConcreteManagerBasedRlEnv):
             _chunk()
             term.apply_actions()
         _chunk()
-        return {"timing": timing}
+        # Event-backed backends (mjwarp) publish a completion receipt per step;
+        # the final chunk's stream-ordered receipt covers the whole interval.
+        return {"timing": timing, "completion": completion}
 
     def get_playback_debug_overlays(self):
         """Include action-term overlays (the base aggregates command terms only)."""
@@ -622,8 +627,10 @@ def make_navigation_env(
     base_name, body_state_requested, tracked_body_names = _resolve_backend_entity_contract(cfg)
     backend_kwargs = env_backend_kwargs(cfg)
     backend_kwargs["base_name"] = base_name
-    if backend_type == "mujoco" and tracked_body_names is not None:
+    if backend_type in {"mujoco", "mjwarp"} and tracked_body_names is not None:
         backend_kwargs["tracked_body_names"] = tracked_body_names
+        if backend_type == "mjwarp":
+            backend_kwargs["add_body_sensors"] = True
 
     backend = create_backend(
         backend_type,
