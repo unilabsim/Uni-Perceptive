@@ -24,7 +24,6 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import torch
-
 from unilab.base.backend_factory import create_backend, env_backend_kwargs
 from unilab.envs.manager_based_rl_env import (
     ManagerBasedRlEnv as _ConcreteManagerBasedRlEnv,
@@ -34,14 +33,16 @@ from unilab.envs.manager_based_rl_env import (
     _resolve_backend_entity_contract,
 )
 from unilab.envs.mdp.actions.actions import JointPositionActionCfg
-from unilab.utils.math import quat_apply_inverse
 from unilab.managers.action_manager import ActionTerm, ActionTermCfg
 from unilab.managers.manager_base import ManagerTermBaseCfg
-from uniperceptive.tasks.navigation.mdp import read_obstacle_contacts
+from unilab.utils.math import quat_apply_inverse
+
 from uniperceptive.tasks.navigation.low_level import (
     OFFICIAL_JOINT_ORDER,
     UnitreeOnnxLocomotion,
+    UnitreeTorchLocomotion,
 )
+from uniperceptive.tasks.navigation.mdp import read_obstacle_contacts
 from uniperceptive.tasks.navigation.ray_observation import (
     NormalizedRayScan,
     clearer_side_speed,
@@ -66,6 +67,8 @@ class NavigationActionCfg(ActionTermCfg):
 
     stage: int = 1
     checkpoint: str = ""
+    # 'unitree_onnx' keeps the bitwise ONNX Runtime contract; 'unitree_torch'
+    # parses the same artifact into a native GPU MLP (last-bits differences).
     backend: str = "unitree_onnx"
     teleop: bool = False
     log_goal: bool = False
@@ -83,12 +86,16 @@ class NavigationAction(ActionTerm):
     def __init__(self, cfg: NavigationActionCfg, env: ManagerBasedRlEnv):
         super().__init__(cfg, env)
         self._device = torch.device(env.device)
-        if cfg.backend != "unitree_onnx":
+        if cfg.backend not in ("unitree_onnx", "unitree_torch"):
             raise ValueError(
-                "UniLab navigation port supports backend='unitree_onnx' only; "
-                f"got {cfg.backend!r}"
+                "UniLab navigation low-level backend must be 'unitree_onnx' (bitwise ONNX "
+                f"Runtime contract) or 'unitree_torch' (native GPU MLP); got {cfg.backend!r}"
             )
-        self.policy = UnitreeOnnxLocomotion(cfg.checkpoint or None, device=str(self._device))
+        policy_cls = {
+            "unitree_onnx": UnitreeOnnxLocomotion,
+            "unitree_torch": UnitreeTorchLocomotion,
+        }[cfg.backend]
+        self.policy = policy_cls(cfg.checkpoint or None, device=str(self._device))
         entity = self._entity
         local_joint_names = tuple(name.split("/", 1)[-1] for name in entity.joint_names)
         if local_joint_names != OFFICIAL_JOINT_ORDER:
@@ -146,9 +153,7 @@ class NavigationAction(ActionTerm):
         self.reward_step = -1
 
         num_envs = env.num_envs
-        self.obstacle_contact = torch.zeros(
-            num_envs, dtype=torch.bool, device=self._device
-        )
+        self.obstacle_contact = torch.zeros(num_envs, dtype=torch.bool, device=self._device)
         self._raw = torch.zeros(num_envs, 3, device=self._device)
         self.velocity = torch.zeros_like(self._raw)
         self.goal = torch.zeros_like(self._raw)
@@ -162,7 +167,9 @@ class NavigationAction(ActionTerm):
         self.forward_blocked = torch.zeros(num_envs, dtype=torch.bool, device=self._device)
 
         self._scan = NormalizedRayScan(
-            ManagerTermBaseCfg(func=NormalizedRayScan, params={"ray_pattern": make_forward_scan_pattern()}),
+            ManagerTermBaseCfg(
+                func=NormalizedRayScan, params={"ray_pattern": make_forward_scan_pattern()}
+            ),
             env,
         )
 
@@ -200,8 +207,8 @@ class NavigationAction(ActionTerm):
         if not self.cfg.log_goal:
             return None
         import numpy as np
-        from unisim.backend.base import DebugPrimitive
         from unilab.visualization.debug_primitives import quat_from_z_axis
+        from unisim.backend.base import DebugPrimitive
 
         def _line(start, end, rgba):
             delta = np.asarray(end, dtype=np.float64) - np.asarray(start, dtype=np.float64)
@@ -245,7 +252,11 @@ class NavigationAction(ActionTerm):
                         rgba=(1.0, 0.15, 0.1, 0.9),
                     )
                 )
-            if show_rays and getattr(self._env.scene, "read_plan", None) is not None and self._env.scene.read_plan.ready:
+            if (
+                show_rays
+                and getattr(self._env.scene, "read_plan", None) is not None
+                and self._env.scene.read_plan.ready
+            ):
                 ray_origins, ray_endpoints = self._scan.ray_debug(self._env)
                 for index in range(num_envs):
                     ox, oy = origins_env[index, 0], origins_env[index, 1]
@@ -471,9 +482,7 @@ class NavigationAction(ActionTerm):
             pose[:, 1] = origin[:, 1] + along * angle.sin() + lateral * angle.cos()
             pose[:, 2] = heights[index] / 2
             active = (
-                torch.ones_like(choice, dtype=torch.bool)
-                if self.stage == 3
-                else choice == index
+                torch.ones_like(choice, dtype=torch.bool) if self.stage == 3 else choice == index
             )
             if self.stage == 0:
                 active[:] = False
@@ -519,6 +528,8 @@ class NavigationAction(ActionTerm):
                     f"goal: x={float(goal[0]):+.3f} y={float(goal[1]):+.3f} "
                     f"z={float(goal[2]):+.3f} distance={float(goal_distance):.3f}"
                 )
+
+
 class NavigationManagerBasedEnv(_ConcreteManagerBasedRlEnv):
     """Manager-Based navigation runtime with the play keyboard hook."""
 
@@ -565,7 +576,9 @@ class NavigationManagerBasedEnv(_ConcreteManagerBasedRlEnv):
     def get_playback_debug_overlays(self):
         """Include action-term overlays (the base aggregates command terms only)."""
         for name in self.action_manager.active_terms:
-            provider = getattr(self.action_manager.get_term(name), "playback_debug_overlay_getter", None)
+            provider = getattr(
+                self.action_manager.get_term(name), "playback_debug_overlay_getter", None
+            )
             if provider is not None:
                 getter = provider()
                 if getter is not None:
@@ -611,9 +624,13 @@ def make_navigation_env(
 
     prepare_task_config(cfg)
     if isinstance(num_envs, bool) or not isinstance(num_envs, int) or num_envs <= 0:
-        raise ValueError(f"make_navigation_env num_envs must be a positive integer, got {num_envs!r}")
+        raise ValueError(
+            f"make_navigation_env num_envs must be a positive integer, got {num_envs!r}"
+        )
     if not isinstance(backend_type, str) or not backend_type:
-        raise ValueError(f"make_navigation_env backend_type must be a non-empty string, got {backend_type!r}")
+        raise ValueError(
+            f"make_navigation_env backend_type must be a non-empty string, got {backend_type!r}"
+        )
 
     cfg.validate()
     assert cfg.scene is not None
