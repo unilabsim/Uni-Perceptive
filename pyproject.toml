@@ -30,12 +30,13 @@ dependencies = [
 [project.scripts]
 uniperceptive = "uniperceptive.cli:main"
 
-# Development overrides: resolve unilab / unisim-core from the local
-# checkouts that carry the mjwarp backend fixes (packed-reset mocap writes and
-# per-field packet body axes). Revert both to upstream once merged.
+# Development overrides: unilab / unisim-core resolve from the upstream
+# branches that carry the mjwarp backend fixes (packed-reset mocap writes,
+# per-field packet body axes, fused tracked reads and batched mocap commits).
+# Revert both to upstream once merged.
 [tool.uv.sources]
-unisim-core = { path = "/home/zhong/unisim", editable = true }
-unilab = { path = "/home/zhong/UniLab", editable = true }
+unisim-core = { git = "https://github.com/unilabsim/unisim", branch = "feat/mjwarp-packed-reset-mocap" }
+unilab = { git = "https://github.com/hhhappyshow/Perceptive_UniLab", branch = "fix/device-resident-packet-per-field-axes" }
 
 [project.entry-points."unilab.tasks"]
 uniperceptive = "uniperceptive.tasks"
