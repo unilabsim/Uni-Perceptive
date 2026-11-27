@@ -1,0 +1,12 @@
+<mujoco model="shadowing reference play">
+  <compiler meshdir="/home/zhong/Perceptive-UniLab/src/uniperceptive/assets/robots/g1/shadowing_popsicle/meshes" angle="radian" autolimits="true"/>
+  <include file="/home/zhong/Perceptive-UniLab/src/uniperceptive/assets/robots/g1/shadowing_popsicle/g1.xml"/>
+  <asset>
+  <mesh name="play_visual_2" file="/home/zhong/Perceptive-UniLab/src/uniperceptive/assets/motions/20251116_50cm_kneeClimbStep1/50cm_kneeClimbStep/50cmboxes_19_36_49_welded.stl"/>
+  </asset>
+  <worldbody>
+  <body name="terrain_row0" pos="0.0 0 0">
+    <geom name="play_visual_2" type="mesh" mesh="play_visual_2" group="2" contype="0" conaffinity="0"/>
+  </body>
+  </worldbody>
+</mujoco>

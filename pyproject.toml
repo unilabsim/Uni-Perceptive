@@ -25,6 +25,18 @@ dependencies = [
     "onnx>=1.17",
     "onnxruntime>=1.17",
     "PyYAML>=6.0",
+    # Perceptive-shadowing (InstinctMJ supermimic port) runtime deps:
+    # joblib reads the terrain-matched motion dataset; pytorch_kinematics
+    # builds the robot FK chain inside MotionReferenceManager; prettytable
+    # renders the manager's motion-buffer summary.
+    "joblib>=1.5",
+    "pytorch-kinematics>=0.7.6",
+    "prettytable>=3.0.0",
+    # Terrain pipeline (InstinctMJ supermimic port): CoACD convex decomposition
+    # of the motion-matched terrain STLs + trimesh mesh processing.
+    "coacd==1.0.7",
+    "shapely>=2.0",
+    "trimesh>=4.11,<5",
 ]
 
 [project.scripts]

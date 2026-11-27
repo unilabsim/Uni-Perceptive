@@ -22,3 +22,8 @@ outputs/
 # Local data
 .cache/
 data/
+
+# Shadowing migration caches
+.transform_cache/
+*.relocated.npz
+*.content-match

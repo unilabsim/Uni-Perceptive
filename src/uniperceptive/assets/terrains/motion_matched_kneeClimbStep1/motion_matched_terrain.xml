@@ -1,0 +1,586 @@
+<mujoco model="motion_matched_terrain">
+  <asset>
+  <mesh name="motion_matched_terrain_v0" file="visual_0.stl"/>
+  <mesh name="motion_matched_terrain_h0_0" file="hulls/hulls_0_0.stl"/>
+  <mesh name="motion_matched_terrain_h0_1" file="hulls/hulls_0_1.stl"/>
+  <mesh name="motion_matched_terrain_h0_2" file="hulls/hulls_0_2.stl"/>
+  <mesh name="motion_matched_terrain_h0_3" file="hulls/hulls_0_3.stl"/>
+  <mesh name="motion_matched_terrain_h0_4" file="hulls/hulls_0_4.stl"/>
+  <mesh name="motion_matched_terrain_h0_5" file="hulls/hulls_0_5.stl"/>
+  <mesh name="motion_matched_terrain_h0_6" file="hulls/hulls_0_6.stl"/>
+  <mesh name="motion_matched_terrain_h0_7" file="hulls/hulls_0_7.stl"/>
+  <mesh name="motion_matched_terrain_h0_8" file="hulls/hulls_0_8.stl"/>
+  <mesh name="motion_matched_terrain_h0_9" file="hulls/hulls_0_9.stl"/>
+  <mesh name="motion_matched_terrain_h0_10" file="hulls/hulls_0_10.stl"/>
+  <mesh name="motion_matched_terrain_h0_11" file="hulls/hulls_0_11.stl"/>
+  <mesh name="motion_matched_terrain_h0_12" file="hulls/hulls_0_12.stl"/>
+  <mesh name="motion_matched_terrain_h0_13" file="hulls/hulls_0_13.stl"/>
+  <mesh name="motion_matched_terrain_h0_14" file="hulls/hulls_0_14.stl"/>
+  <mesh name="motion_matched_terrain_h0_15" file="hulls/hulls_0_15.stl"/>
+  <mesh name="motion_matched_terrain_h0_16" file="hulls/hulls_0_16.stl"/>
+  <mesh name="motion_matched_terrain_h0_17" file="hulls/hulls_0_17.stl"/>
+  <mesh name="motion_matched_terrain_v3" file="visual_3.stl"/>
+  <mesh name="motion_matched_terrain_h3_0" file="hulls/hulls_3_0.stl"/>
+  <mesh name="motion_matched_terrain_h3_1" file="hulls/hulls_3_1.stl"/>
+  <mesh name="motion_matched_terrain_h3_2" file="hulls/hulls_3_2.stl"/>
+  <mesh name="motion_matched_terrain_h3_3" file="hulls/hulls_3_3.stl"/>
+  <mesh name="motion_matched_terrain_h3_4" file="hulls/hulls_3_4.stl"/>
+  <mesh name="motion_matched_terrain_h3_5" file="hulls/hulls_3_5.stl"/>
+  <mesh name="motion_matched_terrain_h3_6" file="hulls/hulls_3_6.stl"/>
+  <mesh name="motion_matched_terrain_h3_7" file="hulls/hulls_3_7.stl"/>
+  <mesh name="motion_matched_terrain_h3_8" file="hulls/hulls_3_8.stl"/>
+  <mesh name="motion_matched_terrain_h3_9" file="hulls/hulls_3_9.stl"/>
+  <mesh name="motion_matched_terrain_h3_10" file="hulls/hulls_3_10.stl"/>
+  <mesh name="motion_matched_terrain_h3_11" file="hulls/hulls_3_11.stl"/>
+  <mesh name="motion_matched_terrain_h3_12" file="hulls/hulls_3_12.stl"/>
+  <mesh name="motion_matched_terrain_h3_13" file="hulls/hulls_3_13.stl"/>
+  <mesh name="motion_matched_terrain_h3_14" file="hulls/hulls_3_14.stl"/>
+  <mesh name="motion_matched_terrain_h3_15" file="hulls/hulls_3_15.stl"/>
+  <mesh name="motion_matched_terrain_h3_16" file="hulls/hulls_3_16.stl"/>
+  <mesh name="motion_matched_terrain_h3_17" file="hulls/hulls_3_17.stl"/>
+  <mesh name="motion_matched_terrain_h3_18" file="hulls/hulls_3_18.stl"/>
+  <mesh name="motion_matched_terrain_h3_19" file="hulls/hulls_3_19.stl"/>
+  <mesh name="motion_matched_terrain_h3_20" file="hulls/hulls_3_20.stl"/>
+  <mesh name="motion_matched_terrain_h3_21" file="hulls/hulls_3_21.stl"/>
+  <mesh name="motion_matched_terrain_h3_22" file="hulls/hulls_3_22.stl"/>
+  <mesh name="motion_matched_terrain_h3_23" file="hulls/hulls_3_23.stl"/>
+  <mesh name="motion_matched_terrain_h3_24" file="hulls/hulls_3_24.stl"/>
+  <mesh name="motion_matched_terrain_h3_25" file="hulls/hulls_3_25.stl"/>
+  <mesh name="motion_matched_terrain_h3_26" file="hulls/hulls_3_26.stl"/>
+  <mesh name="motion_matched_terrain_h3_27" file="hulls/hulls_3_27.stl"/>
+  <mesh name="motion_matched_terrain_h3_28" file="hulls/hulls_3_28.stl"/>
+  <mesh name="motion_matched_terrain_h3_29" file="hulls/hulls_3_29.stl"/>
+  <mesh name="motion_matched_terrain_h3_30" file="hulls/hulls_3_30.stl"/>
+  <mesh name="motion_matched_terrain_h3_31" file="hulls/hulls_3_31.stl"/>
+  <mesh name="motion_matched_terrain_h3_32" file="hulls/hulls_3_32.stl"/>
+  <mesh name="motion_matched_terrain_h3_33" file="hulls/hulls_3_33.stl"/>
+  <mesh name="motion_matched_terrain_h3_34" file="hulls/hulls_3_34.stl"/>
+  <mesh name="motion_matched_terrain_h3_35" file="hulls/hulls_3_35.stl"/>
+  <mesh name="motion_matched_terrain_h3_36" file="hulls/hulls_3_36.stl"/>
+  <mesh name="motion_matched_terrain_h3_37" file="hulls/hulls_3_37.stl"/>
+  <mesh name="motion_matched_terrain_h3_38" file="hulls/hulls_3_38.stl"/>
+  <mesh name="motion_matched_terrain_h3_39" file="hulls/hulls_3_39.stl"/>
+  <mesh name="motion_matched_terrain_h3_40" file="hulls/hulls_3_40.stl"/>
+  <mesh name="motion_matched_terrain_h3_41" file="hulls/hulls_3_41.stl"/>
+  <mesh name="motion_matched_terrain_h3_42" file="hulls/hulls_3_42.stl"/>
+  <mesh name="motion_matched_terrain_h3_43" file="hulls/hulls_3_43.stl"/>
+  <mesh name="motion_matched_terrain_h3_44" file="hulls/hulls_3_44.stl"/>
+  <mesh name="motion_matched_terrain_h3_45" file="hulls/hulls_3_45.stl"/>
+  <mesh name="motion_matched_terrain_h3_46" file="hulls/hulls_3_46.stl"/>
+  <mesh name="motion_matched_terrain_h3_47" file="hulls/hulls_3_47.stl"/>
+  <mesh name="motion_matched_terrain_h3_48" file="hulls/hulls_3_48.stl"/>
+  <mesh name="motion_matched_terrain_h3_49" file="hulls/hulls_3_49.stl"/>
+  <mesh name="motion_matched_terrain_h3_50" file="hulls/hulls_3_50.stl"/>
+  <mesh name="motion_matched_terrain_h3_51" file="hulls/hulls_3_51.stl"/>
+  <mesh name="motion_matched_terrain_h3_52" file="hulls/hulls_3_52.stl"/>
+  <mesh name="motion_matched_terrain_h3_53" file="hulls/hulls_3_53.stl"/>
+  <mesh name="motion_matched_terrain_h3_54" file="hulls/hulls_3_54.stl"/>
+  <mesh name="motion_matched_terrain_h3_55" file="hulls/hulls_3_55.stl"/>
+  <mesh name="motion_matched_terrain_h3_56" file="hulls/hulls_3_56.stl"/>
+  <mesh name="motion_matched_terrain_h3_57" file="hulls/hulls_3_57.stl"/>
+  <mesh name="motion_matched_terrain_h3_58" file="hulls/hulls_3_58.stl"/>
+  <mesh name="motion_matched_terrain_h3_59" file="hulls/hulls_3_59.stl"/>
+  <mesh name="motion_matched_terrain_h3_60" file="hulls/hulls_3_60.stl"/>
+  <mesh name="motion_matched_terrain_h3_61" file="hulls/hulls_3_61.stl"/>
+  <mesh name="motion_matched_terrain_h3_62" file="hulls/hulls_3_62.stl"/>
+  <mesh name="motion_matched_terrain_h3_63" file="hulls/hulls_3_63.stl"/>
+  <mesh name="motion_matched_terrain_h3_64" file="hulls/hulls_3_64.stl"/>
+  <mesh name="motion_matched_terrain_h3_65" file="hulls/hulls_3_65.stl"/>
+  <mesh name="motion_matched_terrain_h3_66" file="hulls/hulls_3_66.stl"/>
+  <mesh name="motion_matched_terrain_h3_67" file="hulls/hulls_3_67.stl"/>
+  <mesh name="motion_matched_terrain_h3_68" file="hulls/hulls_3_68.stl"/>
+  <mesh name="motion_matched_terrain_h3_69" file="hulls/hulls_3_69.stl"/>
+  <mesh name="motion_matched_terrain_h3_70" file="hulls/hulls_3_70.stl"/>
+  <mesh name="motion_matched_terrain_h3_71" file="hulls/hulls_3_71.stl"/>
+  <mesh name="motion_matched_terrain_h3_72" file="hulls/hulls_3_72.stl"/>
+  <mesh name="motion_matched_terrain_h3_73" file="hulls/hulls_3_73.stl"/>
+  <mesh name="motion_matched_terrain_h3_74" file="hulls/hulls_3_74.stl"/>
+  <mesh name="motion_matched_terrain_h3_75" file="hulls/hulls_3_75.stl"/>
+  <mesh name="motion_matched_terrain_h3_76" file="hulls/hulls_3_76.stl"/>
+  <mesh name="motion_matched_terrain_h3_77" file="hulls/hulls_3_77.stl"/>
+  <mesh name="motion_matched_terrain_h3_78" file="hulls/hulls_3_78.stl"/>
+  <mesh name="motion_matched_terrain_h3_79" file="hulls/hulls_3_79.stl"/>
+  <mesh name="motion_matched_terrain_h3_80" file="hulls/hulls_3_80.stl"/>
+  <mesh name="motion_matched_terrain_h3_81" file="hulls/hulls_3_81.stl"/>
+  <mesh name="motion_matched_terrain_h3_82" file="hulls/hulls_3_82.stl"/>
+  <mesh name="motion_matched_terrain_h3_83" file="hulls/hulls_3_83.stl"/>
+  <mesh name="motion_matched_terrain_h3_84" file="hulls/hulls_3_84.stl"/>
+  <mesh name="motion_matched_terrain_h3_85" file="hulls/hulls_3_85.stl"/>
+  <mesh name="motion_matched_terrain_h3_86" file="hulls/hulls_3_86.stl"/>
+  <mesh name="motion_matched_terrain_h3_87" file="hulls/hulls_3_87.stl"/>
+  <mesh name="motion_matched_terrain_h3_88" file="hulls/hulls_3_88.stl"/>
+  <mesh name="motion_matched_terrain_h3_89" file="hulls/hulls_3_89.stl"/>
+  <mesh name="motion_matched_terrain_h3_90" file="hulls/hulls_3_90.stl"/>
+  <mesh name="motion_matched_terrain_h3_91" file="hulls/hulls_3_91.stl"/>
+  <mesh name="motion_matched_terrain_h3_92" file="hulls/hulls_3_92.stl"/>
+  <mesh name="motion_matched_terrain_h3_93" file="hulls/hulls_3_93.stl"/>
+  <mesh name="motion_matched_terrain_h3_94" file="hulls/hulls_3_94.stl"/>
+  <mesh name="motion_matched_terrain_h3_95" file="hulls/hulls_3_95.stl"/>
+  <mesh name="motion_matched_terrain_h3_96" file="hulls/hulls_3_96.stl"/>
+  <mesh name="motion_matched_terrain_h3_97" file="hulls/hulls_3_97.stl"/>
+  <mesh name="motion_matched_terrain_h3_98" file="hulls/hulls_3_98.stl"/>
+  <mesh name="motion_matched_terrain_v5" file="visual_5.stl"/>
+  <mesh name="motion_matched_terrain_h5_0" file="hulls/hulls_5_0.stl"/>
+  <mesh name="motion_matched_terrain_h5_1" file="hulls/hulls_5_1.stl"/>
+  <mesh name="motion_matched_terrain_h5_2" file="hulls/hulls_5_2.stl"/>
+  <mesh name="motion_matched_terrain_h5_3" file="hulls/hulls_5_3.stl"/>
+  <mesh name="motion_matched_terrain_h5_4" file="hulls/hulls_5_4.stl"/>
+  <mesh name="motion_matched_terrain_h5_5" file="hulls/hulls_5_5.stl"/>
+  <mesh name="motion_matched_terrain_h5_6" file="hulls/hulls_5_6.stl"/>
+  <mesh name="motion_matched_terrain_h5_7" file="hulls/hulls_5_7.stl"/>
+  <mesh name="motion_matched_terrain_h5_8" file="hulls/hulls_5_8.stl"/>
+  <mesh name="motion_matched_terrain_h5_9" file="hulls/hulls_5_9.stl"/>
+  <mesh name="motion_matched_terrain_h5_10" file="hulls/hulls_5_10.stl"/>
+  <mesh name="motion_matched_terrain_h5_11" file="hulls/hulls_5_11.stl"/>
+  <mesh name="motion_matched_terrain_h5_12" file="hulls/hulls_5_12.stl"/>
+  <mesh name="motion_matched_terrain_h5_13" file="hulls/hulls_5_13.stl"/>
+  <mesh name="motion_matched_terrain_h5_14" file="hulls/hulls_5_14.stl"/>
+  <mesh name="motion_matched_terrain_h5_15" file="hulls/hulls_5_15.stl"/>
+  <mesh name="motion_matched_terrain_h5_16" file="hulls/hulls_5_16.stl"/>
+  <mesh name="motion_matched_terrain_h5_17" file="hulls/hulls_5_17.stl"/>
+  <mesh name="motion_matched_terrain_h5_18" file="hulls/hulls_5_18.stl"/>
+  <mesh name="motion_matched_terrain_h5_19" file="hulls/hulls_5_19.stl"/>
+  <mesh name="motion_matched_terrain_h5_20" file="hulls/hulls_5_20.stl"/>
+  <mesh name="motion_matched_terrain_h5_21" file="hulls/hulls_5_21.stl"/>
+  <mesh name="motion_matched_terrain_h5_22" file="hulls/hulls_5_22.stl"/>
+  <mesh name="motion_matched_terrain_h5_23" file="hulls/hulls_5_23.stl"/>
+  <mesh name="motion_matched_terrain_h5_24" file="hulls/hulls_5_24.stl"/>
+  <mesh name="motion_matched_terrain_h5_25" file="hulls/hulls_5_25.stl"/>
+  <mesh name="motion_matched_terrain_h5_26" file="hulls/hulls_5_26.stl"/>
+  <mesh name="motion_matched_terrain_h5_27" file="hulls/hulls_5_27.stl"/>
+  <mesh name="motion_matched_terrain_h5_28" file="hulls/hulls_5_28.stl"/>
+  <mesh name="motion_matched_terrain_h5_29" file="hulls/hulls_5_29.stl"/>
+  <mesh name="motion_matched_terrain_h5_30" file="hulls/hulls_5_30.stl"/>
+  <mesh name="motion_matched_terrain_h5_31" file="hulls/hulls_5_31.stl"/>
+  <mesh name="motion_matched_terrain_h5_32" file="hulls/hulls_5_32.stl"/>
+  <mesh name="motion_matched_terrain_h5_33" file="hulls/hulls_5_33.stl"/>
+  <mesh name="motion_matched_terrain_h5_34" file="hulls/hulls_5_34.stl"/>
+  <mesh name="motion_matched_terrain_h5_35" file="hulls/hulls_5_35.stl"/>
+  <mesh name="motion_matched_terrain_h5_36" file="hulls/hulls_5_36.stl"/>
+  <mesh name="motion_matched_terrain_h5_37" file="hulls/hulls_5_37.stl"/>
+  <mesh name="motion_matched_terrain_h5_38" file="hulls/hulls_5_38.stl"/>
+  <mesh name="motion_matched_terrain_h5_39" file="hulls/hulls_5_39.stl"/>
+  <mesh name="motion_matched_terrain_h5_40" file="hulls/hulls_5_40.stl"/>
+  <mesh name="motion_matched_terrain_h5_41" file="hulls/hulls_5_41.stl"/>
+  <mesh name="motion_matched_terrain_h5_42" file="hulls/hulls_5_42.stl"/>
+  <mesh name="motion_matched_terrain_h5_43" file="hulls/hulls_5_43.stl"/>
+  <mesh name="motion_matched_terrain_h5_44" file="hulls/hulls_5_44.stl"/>
+  <mesh name="motion_matched_terrain_h5_45" file="hulls/hulls_5_45.stl"/>
+  <mesh name="motion_matched_terrain_h5_46" file="hulls/hulls_5_46.stl"/>
+  <mesh name="motion_matched_terrain_h5_47" file="hulls/hulls_5_47.stl"/>
+  <mesh name="motion_matched_terrain_h5_48" file="hulls/hulls_5_48.stl"/>
+  <mesh name="motion_matched_terrain_h5_49" file="hulls/hulls_5_49.stl"/>
+  <mesh name="motion_matched_terrain_h5_50" file="hulls/hulls_5_50.stl"/>
+  <mesh name="motion_matched_terrain_h5_51" file="hulls/hulls_5_51.stl"/>
+  <mesh name="motion_matched_terrain_h5_52" file="hulls/hulls_5_52.stl"/>
+  <mesh name="motion_matched_terrain_h5_53" file="hulls/hulls_5_53.stl"/>
+  <mesh name="motion_matched_terrain_h5_54" file="hulls/hulls_5_54.stl"/>
+  <mesh name="motion_matched_terrain_h5_55" file="hulls/hulls_5_55.stl"/>
+  <mesh name="motion_matched_terrain_h5_56" file="hulls/hulls_5_56.stl"/>
+  <mesh name="motion_matched_terrain_h5_57" file="hulls/hulls_5_57.stl"/>
+  <mesh name="motion_matched_terrain_h5_58" file="hulls/hulls_5_58.stl"/>
+  <mesh name="motion_matched_terrain_h5_59" file="hulls/hulls_5_59.stl"/>
+  <mesh name="motion_matched_terrain_h5_60" file="hulls/hulls_5_60.stl"/>
+  <mesh name="motion_matched_terrain_h5_61" file="hulls/hulls_5_61.stl"/>
+  <mesh name="motion_matched_terrain_h5_62" file="hulls/hulls_5_62.stl"/>
+  <mesh name="motion_matched_terrain_h5_63" file="hulls/hulls_5_63.stl"/>
+  <mesh name="motion_matched_terrain_h5_64" file="hulls/hulls_5_64.stl"/>
+  <mesh name="motion_matched_terrain_h5_65" file="hulls/hulls_5_65.stl"/>
+  <mesh name="motion_matched_terrain_h5_66" file="hulls/hulls_5_66.stl"/>
+  <mesh name="motion_matched_terrain_h5_67" file="hulls/hulls_5_67.stl"/>
+  <mesh name="motion_matched_terrain_h5_68" file="hulls/hulls_5_68.stl"/>
+  <mesh name="motion_matched_terrain_h5_69" file="hulls/hulls_5_69.stl"/>
+  <mesh name="motion_matched_terrain_h5_70" file="hulls/hulls_5_70.stl"/>
+  <mesh name="motion_matched_terrain_h5_71" file="hulls/hulls_5_71.stl"/>
+  <mesh name="motion_matched_terrain_h5_72" file="hulls/hulls_5_72.stl"/>
+  <mesh name="motion_matched_terrain_h5_73" file="hulls/hulls_5_73.stl"/>
+  <mesh name="motion_matched_terrain_h5_74" file="hulls/hulls_5_74.stl"/>
+  <mesh name="motion_matched_terrain_h5_75" file="hulls/hulls_5_75.stl"/>
+  <mesh name="motion_matched_terrain_h5_76" file="hulls/hulls_5_76.stl"/>
+  <mesh name="motion_matched_terrain_h5_77" file="hulls/hulls_5_77.stl"/>
+  <mesh name="motion_matched_terrain_h5_78" file="hulls/hulls_5_78.stl"/>
+  <mesh name="motion_matched_terrain_h5_79" file="hulls/hulls_5_79.stl"/>
+  <mesh name="motion_matched_terrain_h5_80" file="hulls/hulls_5_80.stl"/>
+  <mesh name="motion_matched_terrain_h5_81" file="hulls/hulls_5_81.stl"/>
+  <mesh name="motion_matched_terrain_h5_82" file="hulls/hulls_5_82.stl"/>
+  <mesh name="motion_matched_terrain_h5_83" file="hulls/hulls_5_83.stl"/>
+  <mesh name="motion_matched_terrain_h5_84" file="hulls/hulls_5_84.stl"/>
+  <mesh name="motion_matched_terrain_h5_85" file="hulls/hulls_5_85.stl"/>
+  <mesh name="motion_matched_terrain_h5_86" file="hulls/hulls_5_86.stl"/>
+  <mesh name="motion_matched_terrain_h5_87" file="hulls/hulls_5_87.stl"/>
+  <mesh name="motion_matched_terrain_h5_88" file="hulls/hulls_5_88.stl"/>
+  <mesh name="motion_matched_terrain_h5_89" file="hulls/hulls_5_89.stl"/>
+  <mesh name="motion_matched_terrain_h5_90" file="hulls/hulls_5_90.stl"/>
+  <mesh name="motion_matched_terrain_h5_91" file="hulls/hulls_5_91.stl"/>
+  <mesh name="motion_matched_terrain_h5_92" file="hulls/hulls_5_92.stl"/>
+  <mesh name="motion_matched_terrain_h5_93" file="hulls/hulls_5_93.stl"/>
+  <mesh name="motion_matched_terrain_h5_94" file="hulls/hulls_5_94.stl"/>
+  <mesh name="motion_matched_terrain_h5_95" file="hulls/hulls_5_95.stl"/>
+  <mesh name="motion_matched_terrain_h5_96" file="hulls/hulls_5_96.stl"/>
+  <mesh name="motion_matched_terrain_h5_97" file="hulls/hulls_5_97.stl"/>
+  <mesh name="motion_matched_terrain_h5_98" file="hulls/hulls_5_98.stl"/>
+  <mesh name="motion_matched_terrain_h5_99" file="hulls/hulls_5_99.stl"/>
+  <mesh name="motion_matched_terrain_h5_100" file="hulls/hulls_5_100.stl"/>
+  <mesh name="motion_matched_terrain_h5_101" file="hulls/hulls_5_101.stl"/>
+  <mesh name="motion_matched_terrain_h5_102" file="hulls/hulls_5_102.stl"/>
+  <mesh name="motion_matched_terrain_h5_103" file="hulls/hulls_5_103.stl"/>
+  <mesh name="motion_matched_terrain_h5_104" file="hulls/hulls_5_104.stl"/>
+  <mesh name="motion_matched_terrain_h5_105" file="hulls/hulls_5_105.stl"/>
+  <mesh name="motion_matched_terrain_h5_106" file="hulls/hulls_5_106.stl"/>
+  <mesh name="motion_matched_terrain_h5_107" file="hulls/hulls_5_107.stl"/>
+  <mesh name="motion_matched_terrain_h5_108" file="hulls/hulls_5_108.stl"/>
+  <mesh name="motion_matched_terrain_h5_109" file="hulls/hulls_5_109.stl"/>
+  <mesh name="motion_matched_terrain_h5_110" file="hulls/hulls_5_110.stl"/>
+  <mesh name="motion_matched_terrain_h5_111" file="hulls/hulls_5_111.stl"/>
+  <mesh name="motion_matched_terrain_h5_112" file="hulls/hulls_5_112.stl"/>
+  <mesh name="motion_matched_terrain_h5_113" file="hulls/hulls_5_113.stl"/>
+  <mesh name="motion_matched_terrain_h5_114" file="hulls/hulls_5_114.stl"/>
+  <mesh name="motion_matched_terrain_h5_115" file="hulls/hulls_5_115.stl"/>
+  <mesh name="motion_matched_terrain_h5_116" file="hulls/hulls_5_116.stl"/>
+  <mesh name="motion_matched_terrain_h5_117" file="hulls/hulls_5_117.stl"/>
+  <mesh name="motion_matched_terrain_h5_118" file="hulls/hulls_5_118.stl"/>
+  <mesh name="motion_matched_terrain_h5_119" file="hulls/hulls_5_119.stl"/>
+  <mesh name="motion_matched_terrain_h5_120" file="hulls/hulls_5_120.stl"/>
+  <mesh name="motion_matched_terrain_h5_121" file="hulls/hulls_5_121.stl"/>
+  <mesh name="motion_matched_terrain_h5_122" file="hulls/hulls_5_122.stl"/>
+  <mesh name="motion_matched_terrain_h5_123" file="hulls/hulls_5_123.stl"/>
+  <mesh name="motion_matched_terrain_h5_124" file="hulls/hulls_5_124.stl"/>
+  <mesh name="motion_matched_terrain_h5_125" file="hulls/hulls_5_125.stl"/>
+  <mesh name="motion_matched_terrain_h5_126" file="hulls/hulls_5_126.stl"/>
+  <mesh name="motion_matched_terrain_h5_127" file="hulls/hulls_5_127.stl"/>
+  <mesh name="motion_matched_terrain_h5_128" file="hulls/hulls_5_128.stl"/>
+  <mesh name="motion_matched_terrain_h5_129" file="hulls/hulls_5_129.stl"/>
+  <mesh name="motion_matched_terrain_h5_130" file="hulls/hulls_5_130.stl"/>
+  <mesh name="motion_matched_terrain_h5_131" file="hulls/hulls_5_131.stl"/>
+  <mesh name="motion_matched_terrain_h5_132" file="hulls/hulls_5_132.stl"/>
+  <mesh name="motion_matched_terrain_h5_133" file="hulls/hulls_5_133.stl"/>
+  <mesh name="motion_matched_terrain_h5_134" file="hulls/hulls_5_134.stl"/>
+  <mesh name="motion_matched_terrain_h5_135" file="hulls/hulls_5_135.stl"/>
+  <mesh name="motion_matched_terrain_h5_136" file="hulls/hulls_5_136.stl"/>
+  <mesh name="motion_matched_terrain_h5_137" file="hulls/hulls_5_137.stl"/>
+  <mesh name="motion_matched_terrain_h5_138" file="hulls/hulls_5_138.stl"/>
+  <mesh name="motion_matched_terrain_h5_139" file="hulls/hulls_5_139.stl"/>
+  <mesh name="motion_matched_terrain_h5_140" file="hulls/hulls_5_140.stl"/>
+  <mesh name="motion_matched_terrain_h5_141" file="hulls/hulls_5_141.stl"/>
+  <mesh name="motion_matched_terrain_h5_142" file="hulls/hulls_5_142.stl"/>
+  <mesh name="motion_matched_terrain_h5_143" file="hulls/hulls_5_143.stl"/>
+  <mesh name="motion_matched_terrain_h5_144" file="hulls/hulls_5_144.stl"/>
+  <mesh name="motion_matched_terrain_h5_145" file="hulls/hulls_5_145.stl"/>
+  <mesh name="motion_matched_terrain_h5_146" file="hulls/hulls_5_146.stl"/>
+  <mesh name="motion_matched_terrain_h5_147" file="hulls/hulls_5_147.stl"/>
+  <mesh name="motion_matched_terrain_h5_148" file="hulls/hulls_5_148.stl"/>
+  <mesh name="motion_matched_terrain_h5_149" file="hulls/hulls_5_149.stl"/>
+  <mesh name="motion_matched_terrain_h5_150" file="hulls/hulls_5_150.stl"/>
+  <mesh name="motion_matched_terrain_h5_151" file="hulls/hulls_5_151.stl"/>
+  <mesh name="motion_matched_terrain_h5_152" file="hulls/hulls_5_152.stl"/>
+  <mesh name="motion_matched_terrain_h5_153" file="hulls/hulls_5_153.stl"/>
+  <mesh name="motion_matched_terrain_h5_154" file="hulls/hulls_5_154.stl"/>
+  <mesh name="motion_matched_terrain_h5_155" file="hulls/hulls_5_155.stl"/>
+  <mesh name="motion_matched_terrain_h5_156" file="hulls/hulls_5_156.stl"/>
+  <mesh name="motion_matched_terrain_h5_157" file="hulls/hulls_5_157.stl"/>
+  <mesh name="motion_matched_terrain_h5_158" file="hulls/hulls_5_158.stl"/>
+  <mesh name="motion_matched_terrain_h5_159" file="hulls/hulls_5_159.stl"/>
+  <mesh name="motion_matched_terrain_h5_160" file="hulls/hulls_5_160.stl"/>
+  <mesh name="motion_matched_terrain_h5_161" file="hulls/hulls_5_161.stl"/>
+  <mesh name="motion_matched_terrain_h5_162" file="hulls/hulls_5_162.stl"/>
+  <mesh name="motion_matched_terrain_h5_163" file="hulls/hulls_5_163.stl"/>
+  <mesh name="motion_matched_terrain_h5_164" file="hulls/hulls_5_164.stl"/>
+  <mesh name="motion_matched_terrain_h5_165" file="hulls/hulls_5_165.stl"/>
+  </asset>
+  <worldbody>
+    <body name="motion_matched_terrain_root">
+    <body name="motion_matched_terrain_r0_c0" pos="-45.000000 -8.000000 0">
+      <geom name="motion_matched_terrain_r0_c0_visual" type="mesh" mesh="motion_matched_terrain_v0" group="2" contype="0" conaffinity="0"/>
+      <geom name="motion_matched_terrain_r0_c0_h0" type="mesh" mesh="motion_matched_terrain_h0_0" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h1" type="mesh" mesh="motion_matched_terrain_h0_1" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h2" type="mesh" mesh="motion_matched_terrain_h0_2" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h3" type="mesh" mesh="motion_matched_terrain_h0_3" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h4" type="mesh" mesh="motion_matched_terrain_h0_4" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h5" type="mesh" mesh="motion_matched_terrain_h0_5" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h6" type="mesh" mesh="motion_matched_terrain_h0_6" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h7" type="mesh" mesh="motion_matched_terrain_h0_7" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h8" type="mesh" mesh="motion_matched_terrain_h0_8" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h9" type="mesh" mesh="motion_matched_terrain_h0_9" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h10" type="mesh" mesh="motion_matched_terrain_h0_10" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h11" type="mesh" mesh="motion_matched_terrain_h0_11" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h12" type="mesh" mesh="motion_matched_terrain_h0_12" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h13" type="mesh" mesh="motion_matched_terrain_h0_13" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h14" type="mesh" mesh="motion_matched_terrain_h0_14" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h15" type="mesh" mesh="motion_matched_terrain_h0_15" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h16" type="mesh" mesh="motion_matched_terrain_h0_16" group="2"/>
+      <geom name="motion_matched_terrain_r0_c0_h17" type="mesh" mesh="motion_matched_terrain_h0_17" group="2"/>
+    </body>
+    <body name="motion_matched_terrain_r1_c0" pos="-15.000000 -8.000000 0">
+      <geom name="motion_matched_terrain_r1_c0_visual" type="mesh" mesh="motion_matched_terrain_v3" group="2" contype="0" conaffinity="0"/>
+      <geom name="motion_matched_terrain_r1_c0_h0" type="mesh" mesh="motion_matched_terrain_h3_0" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h1" type="mesh" mesh="motion_matched_terrain_h3_1" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h2" type="mesh" mesh="motion_matched_terrain_h3_2" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h3" type="mesh" mesh="motion_matched_terrain_h3_3" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h4" type="mesh" mesh="motion_matched_terrain_h3_4" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h5" type="mesh" mesh="motion_matched_terrain_h3_5" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h6" type="mesh" mesh="motion_matched_terrain_h3_6" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h7" type="mesh" mesh="motion_matched_terrain_h3_7" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h8" type="mesh" mesh="motion_matched_terrain_h3_8" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h9" type="mesh" mesh="motion_matched_terrain_h3_9" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h10" type="mesh" mesh="motion_matched_terrain_h3_10" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h11" type="mesh" mesh="motion_matched_terrain_h3_11" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h12" type="mesh" mesh="motion_matched_terrain_h3_12" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h13" type="mesh" mesh="motion_matched_terrain_h3_13" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h14" type="mesh" mesh="motion_matched_terrain_h3_14" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h15" type="mesh" mesh="motion_matched_terrain_h3_15" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h16" type="mesh" mesh="motion_matched_terrain_h3_16" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h17" type="mesh" mesh="motion_matched_terrain_h3_17" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h18" type="mesh" mesh="motion_matched_terrain_h3_18" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h19" type="mesh" mesh="motion_matched_terrain_h3_19" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h20" type="mesh" mesh="motion_matched_terrain_h3_20" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h21" type="mesh" mesh="motion_matched_terrain_h3_21" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h22" type="mesh" mesh="motion_matched_terrain_h3_22" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h23" type="mesh" mesh="motion_matched_terrain_h3_23" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h24" type="mesh" mesh="motion_matched_terrain_h3_24" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h25" type="mesh" mesh="motion_matched_terrain_h3_25" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h26" type="mesh" mesh="motion_matched_terrain_h3_26" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h27" type="mesh" mesh="motion_matched_terrain_h3_27" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h28" type="mesh" mesh="motion_matched_terrain_h3_28" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h29" type="mesh" mesh="motion_matched_terrain_h3_29" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h30" type="mesh" mesh="motion_matched_terrain_h3_30" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h31" type="mesh" mesh="motion_matched_terrain_h3_31" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h32" type="mesh" mesh="motion_matched_terrain_h3_32" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h33" type="mesh" mesh="motion_matched_terrain_h3_33" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h34" type="mesh" mesh="motion_matched_terrain_h3_34" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h35" type="mesh" mesh="motion_matched_terrain_h3_35" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h36" type="mesh" mesh="motion_matched_terrain_h3_36" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h37" type="mesh" mesh="motion_matched_terrain_h3_37" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h38" type="mesh" mesh="motion_matched_terrain_h3_38" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h39" type="mesh" mesh="motion_matched_terrain_h3_39" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h40" type="mesh" mesh="motion_matched_terrain_h3_40" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h41" type="mesh" mesh="motion_matched_terrain_h3_41" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h42" type="mesh" mesh="motion_matched_terrain_h3_42" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h43" type="mesh" mesh="motion_matched_terrain_h3_43" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h44" type="mesh" mesh="motion_matched_terrain_h3_44" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h45" type="mesh" mesh="motion_matched_terrain_h3_45" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h46" type="mesh" mesh="motion_matched_terrain_h3_46" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h47" type="mesh" mesh="motion_matched_terrain_h3_47" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h48" type="mesh" mesh="motion_matched_terrain_h3_48" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h49" type="mesh" mesh="motion_matched_terrain_h3_49" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h50" type="mesh" mesh="motion_matched_terrain_h3_50" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h51" type="mesh" mesh="motion_matched_terrain_h3_51" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h52" type="mesh" mesh="motion_matched_terrain_h3_52" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h53" type="mesh" mesh="motion_matched_terrain_h3_53" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h54" type="mesh" mesh="motion_matched_terrain_h3_54" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h55" type="mesh" mesh="motion_matched_terrain_h3_55" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h56" type="mesh" mesh="motion_matched_terrain_h3_56" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h57" type="mesh" mesh="motion_matched_terrain_h3_57" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h58" type="mesh" mesh="motion_matched_terrain_h3_58" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h59" type="mesh" mesh="motion_matched_terrain_h3_59" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h60" type="mesh" mesh="motion_matched_terrain_h3_60" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h61" type="mesh" mesh="motion_matched_terrain_h3_61" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h62" type="mesh" mesh="motion_matched_terrain_h3_62" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h63" type="mesh" mesh="motion_matched_terrain_h3_63" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h64" type="mesh" mesh="motion_matched_terrain_h3_64" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h65" type="mesh" mesh="motion_matched_terrain_h3_65" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h66" type="mesh" mesh="motion_matched_terrain_h3_66" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h67" type="mesh" mesh="motion_matched_terrain_h3_67" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h68" type="mesh" mesh="motion_matched_terrain_h3_68" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h69" type="mesh" mesh="motion_matched_terrain_h3_69" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h70" type="mesh" mesh="motion_matched_terrain_h3_70" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h71" type="mesh" mesh="motion_matched_terrain_h3_71" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h72" type="mesh" mesh="motion_matched_terrain_h3_72" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h73" type="mesh" mesh="motion_matched_terrain_h3_73" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h74" type="mesh" mesh="motion_matched_terrain_h3_74" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h75" type="mesh" mesh="motion_matched_terrain_h3_75" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h76" type="mesh" mesh="motion_matched_terrain_h3_76" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h77" type="mesh" mesh="motion_matched_terrain_h3_77" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h78" type="mesh" mesh="motion_matched_terrain_h3_78" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h79" type="mesh" mesh="motion_matched_terrain_h3_79" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h80" type="mesh" mesh="motion_matched_terrain_h3_80" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h81" type="mesh" mesh="motion_matched_terrain_h3_81" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h82" type="mesh" mesh="motion_matched_terrain_h3_82" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h83" type="mesh" mesh="motion_matched_terrain_h3_83" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h84" type="mesh" mesh="motion_matched_terrain_h3_84" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h85" type="mesh" mesh="motion_matched_terrain_h3_85" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h86" type="mesh" mesh="motion_matched_terrain_h3_86" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h87" type="mesh" mesh="motion_matched_terrain_h3_87" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h88" type="mesh" mesh="motion_matched_terrain_h3_88" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h89" type="mesh" mesh="motion_matched_terrain_h3_89" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h90" type="mesh" mesh="motion_matched_terrain_h3_90" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h91" type="mesh" mesh="motion_matched_terrain_h3_91" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h92" type="mesh" mesh="motion_matched_terrain_h3_92" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h93" type="mesh" mesh="motion_matched_terrain_h3_93" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h94" type="mesh" mesh="motion_matched_terrain_h3_94" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h95" type="mesh" mesh="motion_matched_terrain_h3_95" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h96" type="mesh" mesh="motion_matched_terrain_h3_96" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h97" type="mesh" mesh="motion_matched_terrain_h3_97" group="2"/>
+      <geom name="motion_matched_terrain_r1_c0_h98" type="mesh" mesh="motion_matched_terrain_h3_98" group="2"/>
+    </body>
+    <body name="motion_matched_terrain_r2_c0" pos="15.000000 -8.000000 0">
+      <geom name="motion_matched_terrain_r2_c0_visual" type="mesh" mesh="motion_matched_terrain_v5" group="2" contype="0" conaffinity="0"/>
+      <geom name="motion_matched_terrain_r2_c0_h0" type="mesh" mesh="motion_matched_terrain_h5_0" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h1" type="mesh" mesh="motion_matched_terrain_h5_1" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h2" type="mesh" mesh="motion_matched_terrain_h5_2" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h3" type="mesh" mesh="motion_matched_terrain_h5_3" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h4" type="mesh" mesh="motion_matched_terrain_h5_4" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h5" type="mesh" mesh="motion_matched_terrain_h5_5" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h6" type="mesh" mesh="motion_matched_terrain_h5_6" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h7" type="mesh" mesh="motion_matched_terrain_h5_7" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h8" type="mesh" mesh="motion_matched_terrain_h5_8" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h9" type="mesh" mesh="motion_matched_terrain_h5_9" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h10" type="mesh" mesh="motion_matched_terrain_h5_10" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h11" type="mesh" mesh="motion_matched_terrain_h5_11" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h12" type="mesh" mesh="motion_matched_terrain_h5_12" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h13" type="mesh" mesh="motion_matched_terrain_h5_13" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h14" type="mesh" mesh="motion_matched_terrain_h5_14" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h15" type="mesh" mesh="motion_matched_terrain_h5_15" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h16" type="mesh" mesh="motion_matched_terrain_h5_16" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h17" type="mesh" mesh="motion_matched_terrain_h5_17" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h18" type="mesh" mesh="motion_matched_terrain_h5_18" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h19" type="mesh" mesh="motion_matched_terrain_h5_19" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h20" type="mesh" mesh="motion_matched_terrain_h5_20" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h21" type="mesh" mesh="motion_matched_terrain_h5_21" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h22" type="mesh" mesh="motion_matched_terrain_h5_22" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h23" type="mesh" mesh="motion_matched_terrain_h5_23" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h24" type="mesh" mesh="motion_matched_terrain_h5_24" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h25" type="mesh" mesh="motion_matched_terrain_h5_25" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h26" type="mesh" mesh="motion_matched_terrain_h5_26" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h27" type="mesh" mesh="motion_matched_terrain_h5_27" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h28" type="mesh" mesh="motion_matched_terrain_h5_28" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h29" type="mesh" mesh="motion_matched_terrain_h5_29" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h30" type="mesh" mesh="motion_matched_terrain_h5_30" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h31" type="mesh" mesh="motion_matched_terrain_h5_31" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h32" type="mesh" mesh="motion_matched_terrain_h5_32" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h33" type="mesh" mesh="motion_matched_terrain_h5_33" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h34" type="mesh" mesh="motion_matched_terrain_h5_34" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h35" type="mesh" mesh="motion_matched_terrain_h5_35" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h36" type="mesh" mesh="motion_matched_terrain_h5_36" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h37" type="mesh" mesh="motion_matched_terrain_h5_37" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h38" type="mesh" mesh="motion_matched_terrain_h5_38" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h39" type="mesh" mesh="motion_matched_terrain_h5_39" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h40" type="mesh" mesh="motion_matched_terrain_h5_40" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h41" type="mesh" mesh="motion_matched_terrain_h5_41" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h42" type="mesh" mesh="motion_matched_terrain_h5_42" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h43" type="mesh" mesh="motion_matched_terrain_h5_43" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h44" type="mesh" mesh="motion_matched_terrain_h5_44" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h45" type="mesh" mesh="motion_matched_terrain_h5_45" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h46" type="mesh" mesh="motion_matched_terrain_h5_46" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h47" type="mesh" mesh="motion_matched_terrain_h5_47" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h48" type="mesh" mesh="motion_matched_terrain_h5_48" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h49" type="mesh" mesh="motion_matched_terrain_h5_49" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h50" type="mesh" mesh="motion_matched_terrain_h5_50" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h51" type="mesh" mesh="motion_matched_terrain_h5_51" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h52" type="mesh" mesh="motion_matched_terrain_h5_52" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h53" type="mesh" mesh="motion_matched_terrain_h5_53" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h54" type="mesh" mesh="motion_matched_terrain_h5_54" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h55" type="mesh" mesh="motion_matched_terrain_h5_55" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h56" type="mesh" mesh="motion_matched_terrain_h5_56" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h57" type="mesh" mesh="motion_matched_terrain_h5_57" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h58" type="mesh" mesh="motion_matched_terrain_h5_58" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h59" type="mesh" mesh="motion_matched_terrain_h5_59" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h60" type="mesh" mesh="motion_matched_terrain_h5_60" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h61" type="mesh" mesh="motion_matched_terrain_h5_61" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h62" type="mesh" mesh="motion_matched_terrain_h5_62" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h63" type="mesh" mesh="motion_matched_terrain_h5_63" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h64" type="mesh" mesh="motion_matched_terrain_h5_64" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h65" type="mesh" mesh="motion_matched_terrain_h5_65" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h66" type="mesh" mesh="motion_matched_terrain_h5_66" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h67" type="mesh" mesh="motion_matched_terrain_h5_67" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h68" type="mesh" mesh="motion_matched_terrain_h5_68" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h69" type="mesh" mesh="motion_matched_terrain_h5_69" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h70" type="mesh" mesh="motion_matched_terrain_h5_70" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h71" type="mesh" mesh="motion_matched_terrain_h5_71" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h72" type="mesh" mesh="motion_matched_terrain_h5_72" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h73" type="mesh" mesh="motion_matched_terrain_h5_73" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h74" type="mesh" mesh="motion_matched_terrain_h5_74" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h75" type="mesh" mesh="motion_matched_terrain_h5_75" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h76" type="mesh" mesh="motion_matched_terrain_h5_76" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h77" type="mesh" mesh="motion_matched_terrain_h5_77" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h78" type="mesh" mesh="motion_matched_terrain_h5_78" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h79" type="mesh" mesh="motion_matched_terrain_h5_79" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h80" type="mesh" mesh="motion_matched_terrain_h5_80" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h81" type="mesh" mesh="motion_matched_terrain_h5_81" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h82" type="mesh" mesh="motion_matched_terrain_h5_82" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h83" type="mesh" mesh="motion_matched_terrain_h5_83" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h84" type="mesh" mesh="motion_matched_terrain_h5_84" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h85" type="mesh" mesh="motion_matched_terrain_h5_85" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h86" type="mesh" mesh="motion_matched_terrain_h5_86" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h87" type="mesh" mesh="motion_matched_terrain_h5_87" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h88" type="mesh" mesh="motion_matched_terrain_h5_88" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h89" type="mesh" mesh="motion_matched_terrain_h5_89" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h90" type="mesh" mesh="motion_matched_terrain_h5_90" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h91" type="mesh" mesh="motion_matched_terrain_h5_91" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h92" type="mesh" mesh="motion_matched_terrain_h5_92" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h93" type="mesh" mesh="motion_matched_terrain_h5_93" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h94" type="mesh" mesh="motion_matched_terrain_h5_94" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h95" type="mesh" mesh="motion_matched_terrain_h5_95" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h96" type="mesh" mesh="motion_matched_terrain_h5_96" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h97" type="mesh" mesh="motion_matched_terrain_h5_97" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h98" type="mesh" mesh="motion_matched_terrain_h5_98" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h99" type="mesh" mesh="motion_matched_terrain_h5_99" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h100" type="mesh" mesh="motion_matched_terrain_h5_100" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h101" type="mesh" mesh="motion_matched_terrain_h5_101" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h102" type="mesh" mesh="motion_matched_terrain_h5_102" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h103" type="mesh" mesh="motion_matched_terrain_h5_103" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h104" type="mesh" mesh="motion_matched_terrain_h5_104" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h105" type="mesh" mesh="motion_matched_terrain_h5_105" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h106" type="mesh" mesh="motion_matched_terrain_h5_106" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h107" type="mesh" mesh="motion_matched_terrain_h5_107" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h108" type="mesh" mesh="motion_matched_terrain_h5_108" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h109" type="mesh" mesh="motion_matched_terrain_h5_109" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h110" type="mesh" mesh="motion_matched_terrain_h5_110" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h111" type="mesh" mesh="motion_matched_terrain_h5_111" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h112" type="mesh" mesh="motion_matched_terrain_h5_112" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h113" type="mesh" mesh="motion_matched_terrain_h5_113" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h114" type="mesh" mesh="motion_matched_terrain_h5_114" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h115" type="mesh" mesh="motion_matched_terrain_h5_115" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h116" type="mesh" mesh="motion_matched_terrain_h5_116" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h117" type="mesh" mesh="motion_matched_terrain_h5_117" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h118" type="mesh" mesh="motion_matched_terrain_h5_118" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h119" type="mesh" mesh="motion_matched_terrain_h5_119" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h120" type="mesh" mesh="motion_matched_terrain_h5_120" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h121" type="mesh" mesh="motion_matched_terrain_h5_121" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h122" type="mesh" mesh="motion_matched_terrain_h5_122" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h123" type="mesh" mesh="motion_matched_terrain_h5_123" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h124" type="mesh" mesh="motion_matched_terrain_h5_124" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h125" type="mesh" mesh="motion_matched_terrain_h5_125" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h126" type="mesh" mesh="motion_matched_terrain_h5_126" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h127" type="mesh" mesh="motion_matched_terrain_h5_127" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h128" type="mesh" mesh="motion_matched_terrain_h5_128" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h129" type="mesh" mesh="motion_matched_terrain_h5_129" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h130" type="mesh" mesh="motion_matched_terrain_h5_130" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h131" type="mesh" mesh="motion_matched_terrain_h5_131" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h132" type="mesh" mesh="motion_matched_terrain_h5_132" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h133" type="mesh" mesh="motion_matched_terrain_h5_133" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h134" type="mesh" mesh="motion_matched_terrain_h5_134" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h135" type="mesh" mesh="motion_matched_terrain_h5_135" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h136" type="mesh" mesh="motion_matched_terrain_h5_136" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h137" type="mesh" mesh="motion_matched_terrain_h5_137" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h138" type="mesh" mesh="motion_matched_terrain_h5_138" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h139" type="mesh" mesh="motion_matched_terrain_h5_139" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h140" type="mesh" mesh="motion_matched_terrain_h5_140" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h141" type="mesh" mesh="motion_matched_terrain_h5_141" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h142" type="mesh" mesh="motion_matched_terrain_h5_142" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h143" type="mesh" mesh="motion_matched_terrain_h5_143" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h144" type="mesh" mesh="motion_matched_terrain_h5_144" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h145" type="mesh" mesh="motion_matched_terrain_h5_145" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h146" type="mesh" mesh="motion_matched_terrain_h5_146" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h147" type="mesh" mesh="motion_matched_terrain_h5_147" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h148" type="mesh" mesh="motion_matched_terrain_h5_148" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h149" type="mesh" mesh="motion_matched_terrain_h5_149" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h150" type="mesh" mesh="motion_matched_terrain_h5_150" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h151" type="mesh" mesh="motion_matched_terrain_h5_151" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h152" type="mesh" mesh="motion_matched_terrain_h5_152" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h153" type="mesh" mesh="motion_matched_terrain_h5_153" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h154" type="mesh" mesh="motion_matched_terrain_h5_154" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h155" type="mesh" mesh="motion_matched_terrain_h5_155" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h156" type="mesh" mesh="motion_matched_terrain_h5_156" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h157" type="mesh" mesh="motion_matched_terrain_h5_157" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h158" type="mesh" mesh="motion_matched_terrain_h5_158" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h159" type="mesh" mesh="motion_matched_terrain_h5_159" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h160" type="mesh" mesh="motion_matched_terrain_h5_160" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h161" type="mesh" mesh="motion_matched_terrain_h5_161" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h162" type="mesh" mesh="motion_matched_terrain_h5_162" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h163" type="mesh" mesh="motion_matched_terrain_h5_163" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h164" type="mesh" mesh="motion_matched_terrain_h5_164" group="2"/>
+      <geom name="motion_matched_terrain_r2_c0_h165" type="mesh" mesh="motion_matched_terrain_h5_165" group="2"/>
+    </body>
+    </body>
+  </worldbody>
+</mujoco>

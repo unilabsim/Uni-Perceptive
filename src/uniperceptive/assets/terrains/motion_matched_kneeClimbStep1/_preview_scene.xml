@@ -1,0 +1,4 @@
+<mujoco>
+  <include file="../../robots/g1/shadowing_popsicle/g1.xml"/>
+  <include file="/home/zhong/Perceptive-UniLab/src/uniperceptive/assets/terrains/motion_matched_kneeClimbStep1/motion_matched_terrain.xml"/>
+</mujoco>

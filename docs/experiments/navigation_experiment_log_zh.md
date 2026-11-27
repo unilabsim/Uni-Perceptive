@@ -227,21 +227,19 @@ InstinctMJ 里的频率是分任务设置的。locomotion、parkour、shadowing 
 | RayCaster 验证        | 完成                                                                       |
 | 碰撞检测问题              | 已定位并修复                                                                   |
 | 控制频率问题              | 已定位并修复                                                                   |
-| 与 InstinctMJ 效果对齐   | 基本完成：成功占比 99.1% 对 99.96%                                                 |
+| 与 InstinctMJ 效果对齐   | 基本完成：成功占比 mujoco 99.1%、mjwarp 98.4%，对 99.96%（碰撞口径见第 9、13 节）               |
 | 下游仓库、Release、README | 完成，架构图和数据流图未做                                                            |
-| 训练性能优化              | 进行中：CPU 后端三项提速 2.12 → 1.57 s；mujoco-warp + torch 低层 + 读路径融合后 ~1.2–1.3 s，与 InstinctMJ 持平，见第 12 节 |
-| 动作标准差持续增大           | 待处理：可考虑降低熵系数或给 std 设上限                                                   |
+| 训练性能优化              | 完成：CPU 后端 2.12 → 1.57 s；mjwarp + torch 低层 + 读路径融合后与 InstinctMJ 持平，服务器整程训练验证 3975 步/s、2.2 h，见第 12、13 节 |
+| 动作标准差持续增大           | 待处理：mjwarp run 末点 std 5.35、末段碰撞占比略升（0.91% → 1.58%），对照实验优先级提高（第 13 节）      |
 
 
 
 
 ## 11. 下一步
 
-1. 分别统计仿真、RayCaster、观测计算、奖励计算、低层 ONNX 推理、高层策略推理的耗时占比，找出采集阶段的瓶颈；
-2. 在不改变策略行为的前提下优化采集吞吐，并用同一台机器、同一块 GPU 复测两边；
-3. 用不同熵系数或带上限的 std 做对照实验，验证动作标准差增大是否影响采样动作下的表现；
-4. 对两边的 checkpoint 做统一的无头评测，用独立的成功率替代训练日志里的统计；
-5. 补 README 的系统架构图和数据流图。
+1. 用不同熵系数或带上限的 std 做对照实验，验证动作标准差增大是否影响采样动作下的表现。两次同设置基线（11-10 mujoco、11-19 mjwarp）已就绪；mjwarp run 末点 std 5.35、末段碰撞占比略升，此项优先级最高；
+2. 对两边的 checkpoint 做统一的无头评测，用独立的成功率替代训练日志里的统计；
+3. 补 README 的系统架构图和数据流图。
 
 
 
@@ -369,31 +367,31 @@ InstinctMJ 里的频率是分任务设置的。locomotion、parkour、shadowing 
 
 ### 第 4 项：仿真器换成 mujoco-warp（2026.11.17）
 
-**背景：** InstinctMJ 的物理在 GPU 上（`mujoco-warp~=3.11.0`）；本仓库此前走 unilab 的 CPU MuJoCo 后端。unisim（unilab 依赖的后端框架）已内置 mjwarp 后端实现，无需新写。
+**背景：** 物理仿真这件事，原来由 CPU 上的 MuJoCo 计算，InstinctMJ 用的是同一个物理引擎的 GPU 版（`mujoco-warp~=3.11.0`）——这是它采集快的主要原因，也是第 4–6 项要对齐的目标。unisim（unilab 依赖的后端框架）已内置 mjwarp 后端实现，无需新写。
 
 **环境对齐：** venv 里的 mujoco-warp 3.17.0 与 mujoco 3.11.0 不配对，`import mujoco_warp` 直接报缺 `mjtCtrlInput`。按 unilab `mjwarp` extra 的声明（`mujoco-warp~=3.11.0`、`warp-lang==1.16.0`）对齐后导入正常。`uv run` 会按锁文件还原手工安装的包，所以同时把 `mjwarp` extra 写进了 pyproject 依赖。
 
 **接通过程中修掉的三处缺口：**
 
-1. **unisim mjwarp 后端的 packed reset 不支持 mocap 写入**（`packed_reset_mocap` 能力未实现、未声明）。导航任务的 reset 事件在 packed reset 事务里给障碍物 mocap 体瞬移位姿，第一个 smoke 就撞上 `NotImplementedError`。在 unisim 分支实现 `set_mocap_pose_tensor`（语义对齐 CPU 后端：设备 torch 张量进、走现有 mocap binding 写出）并声明该能力。上游 PR：unilabsim/unisim#536。
-2. **unilab device-resident 读包路径只用第一个 body 字段的轴**取一次 tracked-body 视图发给所有字段。当各字段的 body 轴不一致时（floor 实体只参与位姿字段、不参与速度字段），发布宽度与编译的逐字段轴不匹配，每次 refresh 都报形状错误。改为按各字段自己的轴经 `_packet_body_indices` 缓存从共享视图切片；host-bridge 路径不受影响。上游 PR：Motphys/UniLab#2612。
-3. **任务侧两处**：`make_navigation_env` 此前只给 mujoco 传 `tracked_body_names`，改为 mjwarp 也传（unilab 的选择性跟踪允许列表本就包含 mjwarp；mjwarp 还要求同时 `add_body_sensors=True`）；`advance_physics` 覆写此前把后端返回的 completion 回执丢掉了——mjwarp 是 event-backed 后端，回执是公开契约（基类注释：回执必须覆盖整个控制区间），改为收集最后一个 chunk 的回执随返回值透传。
+1. **GPU 后端没有"重置时搬箱子"的通道。** 导航任务每次重置要把 3 个障碍物箱子"瞬移"到新位置，走的是 packed reset 事务；unisim 的 mjwarp 后端没实现这条通道（`packed_reset_mocap` 能力未实现、未声明），第一个 smoke 就撞上 `NotImplementedError`。在 unisim 分支实现 `set_mocap_pose_tensor`（语义对齐 CPU 后端：设备 torch 张量进、走现有 mocap binding 写出）并声明该能力。上游 PR：unilabsim/unisim#536。
+2. **"追踪名单"只发给了 CPU 后端。** 场景里有很多物体（机器人 34 个身体部位、3 个箱子、地板），任务只关心其中一部分，靠 `tracked_body_names` 这份名单声明。CPU 后端守规矩，只汇报名单上的部位；GPU 后端没收到名单时，默认把模型里全部 102 个部位都报上来——两边报的人数不一样（102 对 90），数据形状对不上，程序直接报错。此外 unilab 的 device-resident 读包路径此前只用第一个 body 字段的轴取一次视图发给所有字段，当各字段的 body 轴不一致时（floor 实体只参与位姿字段、不参与速度字段），发布宽度与编译的逐字段轴不匹配，每次 refresh 都报形状错误，改为按各字段自己的轴经 `_packet_body_indices` 缓存从共享视图切片（host-bridge 路径不受影响）。上游 PR：Motphys/UniLab#2612。
+3. **任务侧两处。** 其一，把名单也发给 GPU 后端：`make_navigation_env` 此前只给 mujoco 传 `tracked_body_names`，改为 mjwarp 也传（unilab 的选择性跟踪允许列表本就包含 mjwarp）。附带条件是 GPU 后端要求同时 `add_body_sensors=True`——GPU 上没有免费的追踪，要追踪谁就得在模型里给谁装一个微型传感器，靠传感器读位置。其二，**完成号牌不能扔**：GPU 物理是异步的——训练代码喊一声"往前走 4 小步"，GPU 接单后自己回去算，CPU 不站着等；但下一步要用"走完之后"的姿态，怎么担保读到的是新的？GPU 后端每次开工会发一张完成回执（本质是 CUDA event，可以理解成取餐号牌），谁要用结果，先出示号牌等叫号。CPU 后端是同步的，喊完就干完了，不需要号牌。任务里自己写的小步循环（`advance_physics` 把 0.1 s 拆成 5 个 0.02 s）接收返回值时只挑了计时数据、把号牌扔了——CPU 后端没号牌无所谓，GPU 后端发现号牌丢了就拒绝继续（防呆设计：没有号牌，就没有任何人能担保读到的数据是新鲜的；基类注释明确回执必须覆盖整个控制区间）。修复是把最后一个 chunk 的号牌照常收集、随返回值透传。
 
 **结果：** 3 迭代 smoke 通过，训练统计量级正常。10 迭代干净采集 ~1.84–1.90 s，相比 CPU 后端的 2.12 s 只快约 12%，远低预期——耗时分解见下。
 
 ### 耗时分解与两个误判（2026.11.18）
 
-**refresh 192 次/迭代、合计 ~1.0 s：** 调用点直方图：`advance_physics` 的 0.02 s tick 读 120 次/迭代（必要），manager 的 `apply_action`、`update_state`、`reset` 各 ~24 次/迭代（每次 ~1.8 ms）。单次 tick 内 refresh ~7.2 ms 中约 3.7 ms 是**固有物理等待**：读取路径的第一个阻塞 CUDA 操作（逐字段列索引的 H2D 拷贝）会等 GPU 队列里排队的物理内核全部完成，才能读 post-step 状态——这部分串行 InstinctMJ 同样要付（其物理耗时 0.49 s/迭代与此吻合）。
+**误判一："换成 GPU 物理，CPU 物理的 0.7 秒就省下来了。"** 实测只快约 12%。逐段掐表后找到原因：每 0.02 秒的小循环里有一段"读机器人状态"的代码花 ~7.2 ms，其中 **~3.7 ms 是在等 GPU 把排队中的物理计算干完**——为什么必须等？下一步要用"走完之后"的机器人姿态算低层观测，这是因果依赖，面包没烤好不能去取。**等结果的时间省不掉**：InstinctMJ 实测物理 0.49 s/迭代，和我们等出来的 ~0.44 s 正好对上。GPU 化省掉的是"CPU 算物理"本身，"等结果"是串行固有成本，两边都要付。调用点直方图：`advance_physics` 的 0.02 s tick 读 120 次/迭代（必要），manager 的 `apply_action`、`update_state`、`reset` 各 ~24 次/迭代（每次 ~1.8 ms）；读取路径的第一个阻塞 CUDA 操作（逐字段列索引的 H2D 拷贝）会等 GPU 队列里排队的物理内核全部完成，才能读到 post-step 状态。
 
-**派生视图重放不可省略：** mjwarp 的 `xpos`/`cvel` 相比最新 `qpos`/`qvel` 滞后一个物理子步（mjlab 源码注释同样确认这一点，并在读取前做 forward 重放），所以读取前的 kinematics/com_pos/com_vel/sensor_pos/sensor_vel 五内核重放是数据新鲜度的来源。原实现里动态传感器与 tracked body 两处可能各跑一遍同样的五内核，unisim 分支已合并为单次（6 迭代 tracked-body 读取 6.06 → 5.48 s）。此前预估"改读原生字段可省 0.2–0.4 s"被证伪：重放必须保留，能省的只有 sensor_pos/sensor_vel 两步，约 0.07 s/迭代，性价比过低，放弃该方向。
+**误判二："读状态前重算一遍运动学是浪费，直接读 GPU 上的现成字段能省 0.2–0.4 s。"** 查了 mjlab（InstinctMJ 的底层框架）源码发现：GPU 上那些字段比最新状态**滞后一个物理小步**（引擎为了吞吐，把"算位置"放在积分之前），mjlab 自己也是读取前重算一遍来保证数据新鲜。所以 `xpos`/`cvel` 读取前的 kinematics/com_pos/com_vel/sensor_pos/sensor_vel 五内核重放不是浪费，是正确性的必要代价——该方向放弃。顺手修掉的只有一个真浪费：同样的五内核可能在动态传感器与 tracked body 两处各跑一遍，unisim 分支合并为单次（6 迭代 tracked-body 读取 6.06 → 5.48 s）；能省的只剩 sensor_pos/sensor_vel 两步，约 0.07 s/迭代，性价比过低。
 
-**闭环 48 步逐位对比不可用：** 双足接触系统对微小扰动指数敏感。伴随式验证确认单 tick 推理差异只有 ~1e-6，但第一 interval 内这一点浮点差（落足时机微变）就经接触动力学放大到 O(1)。跨实现（GPU 与 CPU 浮点顺序不同）不可能逐位一致，跨后端的验收口径改为单 tick 容差等价 + 训练统计对齐。
+**附带发现："逐位一致"这条验收标准在跨后端时失效。** 双足机器人的接触动力学对微小扰动指数敏感：伴随式验证确认单 tick 推理差异只有 ~1e-6（GPU 与 CPU 的浮点乘法顺序不同，必然产生），但落足时机微变这一点差别会在 0.1 秒内经接触动力学放大到 O(1)。跨实现不可能逐位一致，跨后端的验收口径改为：单 tick"同观测→同动作"的容差对比 + 训练统计对齐。
 
 ### 第 5 项：低层策略改 torch GPU 推理（2026.11.18）
 
-**原因：** 每 0.02 s tick 的低层推理路径是 GPU→CPU→ONNX Runtime→GPU，120 次/迭代，且 ONNX Runtime 单线程与物理线程分时 ~~C~~PU。
+**原因：** 机器人每 0.02 秒要问一次"官方步态小脑"（Unitree 发布的 `policy.onnx`）该给 29 个关节什么指令。这个小脑文件要在 CPU 上、用专门的 ONNX Runtime 跑，所以每次问都要走一遍：GPU 观测 → 拷到 CPU → CPU 算 → 拷回 GPU。每秒 50 次、每次迭代 120 次，来回搬运全在必经之路上；而且 ONNX Runtime 是单线程的，还要和物理线程分时抢 CPU。
 
-**修改：** `low_level.py` 新增 `UnitreeTorchLocomotion`：加载时从 policy.onnx 解析 obs 归一化（Sub/Div，(1,98) mean/std）与 4 个 Gemm（`transB=1`）+ 3 个 Elu，构建原生 `nn.Sequential` 在环境设备上推理，无主机搬运；deploy.yaml 校验、fingerprint、观测/命令接口经共用基类与 ONNX 后端保持一致；构造时与 ONNX Runtime 在确定性输入上交叉校验，偏差超过 1e-4 直接报错。`backend='unitree_onnx'`（默认）保持逐位 ONNX 契约，`backend='unitree_torch'` 换取吞吐。
+**修改：** 关键观察是这个小脑网络其实非常简单——4 层全连接 + 3 个激活函数。所以加载时把 ONNX 文件里的权重"抄"出来，用 PyTorch 重建一个一模一样的网络，常驻 GPU：`low_level.py` 新增 `UnitreeTorchLocomotion`，从 policy.onnx 解析 obs 归一化（Sub/Div，(1,98) mean/std）与 4 个 Gemm（`transB=1`）+ 3 个 Elu，构建原生 `nn.Sequential` 在环境设备上推理，无主机搬运。以后问指令就是 GPU 内部一次矩阵乘法，零拷贝。deploy.yaml 校验、fingerprint、观测/命令接口经共用基类与 ONNX 后端保持一致。防抄错上了两道保险：构造时与 ONNX Runtime 在确定性输入上交叉校验，偏差超过 1e-4 直接拒绝启动；训练中再做真实 tick 的旁路对比（见下表）。`backend='unitree_onnx'`（默认）保持逐位 ONNX 契约，`backend='unitree_torch'` 换取吞吐。
 
 **结果：**
 
@@ -405,6 +403,8 @@ InstinctMJ 里的频率是分任务设置的。locomotion、parkour、shadowing 
 
 
 配对交替测量排除了机器负载漂移：torch 后端稳定快 ~0.15 s。绝对数值随时段负载漂移明显（同为 onnx 后端，不同窗口测得 1.84–2.11 s），比较只在同一测量窗口内进行。
+
+为什么收益"只有" 0.15 s？因为 CPU 上跑这个小网络虽然慢一点，但它本来能和 GPU 物理**并行**——GPU 忙着算物理时，CPU 顺便把推理做了；搬上 GPU 后反而要和物理排队。省下的是"来回拷贝 + 调度开销"那部分，这也是它必须和第 4 项（GPU 物理）、第 6 项（读路径融合）配合才能兑现全部收益的原因。
 
 ### 当前账本与剩余差距（2026.11.18）
 
@@ -424,12 +424,12 @@ torch 低层后端、mjwarp、6 迭代分解（每迭代）：
 
 ### 第 6 项：读路径跨流算子融合 + mocap 写批量化（2026.11.19）
 
-**定位：** reset 路径分解（每事务 17.2 ms）：事件分发 5.4 ms、事务提交 3.3 ms（其中 3 次 mocap 应用 2.8 ms，每次各做一次流同步加完整 forward 重放）、读刷新 1.8 ms、未定位 ~6.7 ms——mocap 批量化的直接收益被下修为 ~0.06 s/迭代。同时微基准显示：`get_tracked_body_views` 的 4 个切片/索引算子独立运行共 0.026 ms，训练循环内却每个 ~0.3 ms——差 50 倍的部分是**跨流同步**：torch 调用流的每个算子都要与繁忙的 warp 物理流做一次流序对齐。结论：优化方向是减少跨流算子的个数，而非换更快的算子。
+**背景：GPU 上住着两个工人，共用一套时刻表。** GPU 上同时有两个"工人"：**物理引擎**（算机器人怎么动，活很重）和**读取/小操作**（取机器人状态、挑数据列，活很轻但很频繁）。它们各自有一条内部流水线（CUDA stream），GPU 在两条流水线之间切换时要"对齐时刻表"——**每次跨越都要等对方手头的活干到一个安全点**。问题就出在这：微基准显示读取状态的小操作本身只要 0.026 ms，但每次跨流水线要排队对齐 ~0.3 ms，差 50 倍；而循环每 0.02 秒要读一次状态，每次读要跨 **4 次**（位置、朝向、线速度、角速度各查一遍）+ 1 次阻塞拷贝，积少成多，光是对齐就吃掉 ~0.6 s/迭代。结论：优化方向是**减少跨流算子的个数，而非换更快的算子**。reset 路径的分解（每事务 17.2 ms：事件分发 5.4、事务提交 3.3——其中 3 次 mocap 应用占 2.8、每次各做一次流同步加完整 forward 重放、读刷新 1.8、未定位 ~6.7）把 mocap 批量化的单独收益下修为 ~0.06 s/迭代，两个方向合并成一次修改。
 
 **修改：**（unisim 分支，提交 `a36938d`，PR unilabsim/unisim#536 更新）
 
-1. `get_tracked_body_views`：四个注入传感段在绑定时即验证连续。改为按请求名构建一份缓存的 flat 列索引，**单次** advanced-index gather 覆盖全部四个字段，再以 reshape 视图切分；请求顺序与声明顺序相同时完全跳过 gather。原先每调用 1 次 H2D 列构建 + 4 次跨流索引，现在至多 1 次跨流索引。
-2. `set_mocap_pose_tensor` 改为纯设备散射（张量直写设备 mocap 数组，不再逐个同步加 forward）；新增 `flush_mocap_tensor_scatter` 在 packed reset commit 边界用**一次** forward 发布全部暂存写，并从设备回读 mocap 镜像保证宿主读者一致；公共读取路径（派生视图发布）前置防御性 flush。
+1. **四次跨越并成一次**（`get_tracked_body_views`）。四个注入传感段在内存里本来就**连续摆放**（绑定时即强制验证过连续）。那就不用查四次——按请求名构建一份缓存的 flat 列索引，**单次** advanced-index gather 覆盖全部四个字段，再以 reshape 视图（不复制数据的窗口）切分；这张清单每次请求都一样，缓存后连构建开销也省了，请求顺序与声明顺序相同时完全跳过 gather。原先每调用 1 次 H2D 列构建 + 4 次跨流索引，现在至多 1 次跨流索引。
+2. **障碍物瞬移从"逐个发布"改成"攒一批发布"**（`set_mocap_pose_tensor` 改纯设备散射 + 新增 `flush_mocap_tensor_scatter`）。每次重置事件要把 3 个障碍物箱子搬到新位置，原实现是：搬一个 → 强制同步等 GPU → 完整重算一遍物理衍生量 → 再搬下一个……3 个箱子 = 3 次同步 + 3 次重算。改成：先把位置都直写 GPU 显存上的 mocap 数组（纯设备操作，不等），**攒到 packed reset commit 边界用一次 forward 发布全部暂存写**，并从设备回读 mocap 镜像保证宿主读者一致；公共读取路径（派生视图发布）前置防御性 flush。语义不变——提交边界上数据一样是新鲜的，代价从 3 份变 1 份。
 
 **结果：**
 
@@ -443,3 +443,32 @@ torch 低层后端、mjwarp、6 迭代分解（每迭代）：
 **提交记录（续）：** unisim `a36938d`（读路径融合 + mocap 批量化，PR #536 更新）。
 
 **提交记录：** 任务仓库 master `81078ef`（mjwarp 接入）、`9b4e394`（torch 低层后端）；unisim 分支 `feat/mjwarp-packed-reset-mocap` 两个提交（PR unilabsim/unisim#536，269 项测试通过）；UniLab 分支 `fix/device-resident-packet-per-field-axes`（PR Motphys/UniLab#2612）。pyproject 里 `[tool.uv.sources]` 指向两个本地 checkout 的临时接线在上游合并后撤销。
+
+
+## 13. mjwarp 后端整程训练验证（2026.11.19）
+
+**背景：** 第 12 节第 4–6 项把采集耗时降到与 InstinctMJ 持平后，在 lyg2246 上用新后端完整重训一次，验证两件事：提速在真实整程训练负载下成立；跨后端验收口径（单 tick 容差 + 训练统计对齐）在 5000 次迭代尺度上依然成立。
+
+**设置：** run `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/2026-11-19_06-49-09_mjwarp`，与 11-10 的 mujoco run（第 9 节对比用的那次）逐项 diff `run_config.json`，只有两处差异：`training.sim_backend=mjwarp`、低层后端 `unitree_torch`；其余（种子 1、熵系数 0.01、网络结构、学习率与 KL 自适应）全部相同。CUDA graph 开启，tf32 保持 ieee。
+
+**结果（末段 = 第 4500 次迭代之后；终止占比 = 成功 / 全部终止）：**
+
+| 指标 | InstinctMJ | mujoco run（11-10） | mjwarp run（11-19） |
+| --- | ---: | ---: | ---: |
+| 末段平均回报 | 17.05 | 16.69 | 16.54 |
+| 全程平均回报 | 17.01 | 16.57 | 16.57 |
+| 末段成功占比 | 99.96% | 99.09% | 98.39% |
+| 末段碰撞占比 | 0%（躯干子树） | 0.91%（全身） | 1.58%（全身） |
+| 末段平均回合长度（步） | 38.4 | 40.3 | 41.3 |
+| 末点动作标准差 | 1.42 | 4.57 | 5.35 |
+| 服务器吞吐（全程平均） | 1991 步/s | 1613 步/s | 3975 步/s |
+| 末段采集耗时（秒/迭代） | 2.40 | 3.61 | 1.37 |
+| 总训练耗时 | 约 4.4 h | 约 5.3 h | 约 2.2 h |
+
+要点：
+
+1. **速度。** 采集全程稳定在 1.31–1.44 s/迭代（末段平均 1.37），服务器吞吐 3975 步/s，是 mujoco run 的 2.5 倍、InstinctMJ 末段（2419，受同卡其他任务退出影响）的 1.6 倍；总训练时间 5.3 h → 2.2 h。第 12 节本机预估（~1.2–1.3 s/迭代）在真实整程训练下成立，且不再受共享服务器负载波动的干扰。
+2. **任务表现与 mujoco run 持平、略松。** 成功占比 98.4% 对 99.1%，碰撞占比 1.58% 对 0.91%（同为全身口径，可直接比）；回报在 1000–4000 迭代段略高于 mujoco run，更贴近 InstinctMJ。mjwarp 与 CPU MuJoCo 数值不逐位可比（第 12 节已证闭环逐位对比不可用），且同一种子在两个后端下轨迹序列不同，单种子无法区分后端差异与随机性。
+3. **动作标准差问题更明显。** 末点 std 5.35（mujoco run 4.57、InstinctMJ 1.42），仍是熵系数持续推高的线性增长、无上界；末段碰撞占比同步略升（0.91% → 1.58%），方向一致但因果未证实。两次同设置训练可作对照基线，第 11 节第 1 项的对照实验优先级提高。
+
+曲线数据、图示与口径细节见 `navigation_training_comparison_zh.md` 与 `canvases/navigation-training-comparison.canvas.tsx`。

@@ -1,5 +1,5 @@
-UniPerceptive
-Copyright 2026 UniPerceptive Authors
+Perceptive-UniLab
+Copyright 2026 Perceptive-UniLab Authors
 
 This product includes software developed as part of the UniLab project
 (https://github.com/Motphys/UniLab) and derivatives of InstinctMJ
@@ -7,3 +7,10 @@ This product includes software developed as part of the UniLab project
 locomotion policy (policy.onnx, deploy.yaml) originates from the official
 unitree_rl_mjlab G1 velocity checkpoint and remains subject to its original
 license terms.
+
+The task-owned module ``uniperceptive/tasks/shadowing/motion_reference``
+contains functions copied verbatim from mjlab's ``utils/lab_api/math.py`` and
+``utils/lab_api/string.py`` (mjlab, https://github.com/mjlab/mjlab,
+BSD-3-Clause, Copyright 2025 The mjlab Developers); they are collected in
+``math_compat.py`` and ``string_compat.py`` and remain subject to the
+BSD-3-Clause license terms.

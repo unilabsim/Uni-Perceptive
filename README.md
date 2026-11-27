@@ -27,6 +27,10 @@ UniPerceptive is a perceptive-navigation task for the Unitree G1 on **UniLab**, 
 
 The low-level graph is the official Unitree G1 velocity ONNX (`policy.onnx` + `deploy.yaml`) and is not trained here. Training and playback use UniLab `main`: `advance_physics` ([#2592](https://github.com/Motphys/UniLab/pull/2592)), the training-teardown fix ([#2600](https://github.com/Motphys/UniLab/pull/2600)), and the `uniray` caster ([#2601](https://github.com/Motphys/UniLab/pull/2601)).
 
+## Perceptive Shadowing (migration in progress)
+
+The `Instinct-Perceptive-Shadowing-G1-v0` task from the InstinctMJ `supermimic` branch is being ported here: a SuperMimic-trained depth policy shadowing reference motions (kneel-climb, roll-vault, jump-sit, dive-roll) over CoACD-decomposed motion-matched terrain. Only the **task definition** is migrated (scene, reference buffers, mdp terms); the SuperMimic world-model trainer stays in InstinctMJ. See [`docs/migration_shadowing_zh.md`](docs/migration_shadowing_zh.md) for the full migration log: stage-by-stage verification (motion data and ray pipelines are bit-identical with InstinctMJ), the unilab-vs-mjlab semantic mapping table, and the remaining work (contact-sensor fragment wiring, play replication, upstream unisim PR).
+
 ## Repository Structure
 
 ```text
@@ -37,6 +41,13 @@ uniperceptive/
 │   │   ├── mdp.py                  # observations, reward, reset, contact latch
 │   │   ├── ray_observation.py      # 16×32 forward scan
 │   │   └── low_level.py            # frozen Unitree ONNX, 98-D observation
+│   ├── tasks/shadowing/              # G1 perceptive shadowing (InstinctMJ supermimic port)
+│   │   ├── motion_reference/         # motion buffers / reference manager (mjlab-parity port)
+│   │   ├── perception.py             # 27×48 depth ray grid + 17×11 height scan
+│   │   ├── mdp/                      # commands, rewards, events, terminations
+│   │   ├── terrains/                 # CoACD motion-matched terrain pipeline
+│   │   ├── env.py                    # G1PerceptiveShadowing env factory + registration
+│   │   └── reset_owner.py            # fused reset (reference-state reset)
 │   ├── conf/ppo/task/g1_navigation_raycast_unitree/
 │   │   ├── base.yaml               # scene, observations, rewards
 │   │   └── mujoco.yaml             # MuJoCo owner

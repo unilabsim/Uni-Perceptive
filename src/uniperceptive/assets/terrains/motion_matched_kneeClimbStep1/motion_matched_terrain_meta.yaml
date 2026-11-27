@@ -1,0 +1,29 @@
+entity_name: motion_matched_terrain
+size:
+- 30.0
+- 16.0
+cells:
+- row: 0
+  col: 0
+  terrain_id: 0
+  origin:
+  - -30.0
+  - 0.0
+  - -0.0
+  difficulty: 0.0
+- row: 1
+  col: 0
+  terrain_id: 3
+  origin:
+  - 0.0
+  - 0.0
+  - -0.0
+  difficulty: 0.5
+- row: 2
+  col: 0
+  terrain_id: 5
+  origin:
+  - 30.0
+  - 0.0
+  - -0.0
+  difficulty: 1.0
