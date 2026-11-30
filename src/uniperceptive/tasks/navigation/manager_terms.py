@@ -200,8 +200,8 @@ class NavigationAction(ActionTerm):
         if not self.cfg.log_goal:
             return None
         import numpy as np
+        from unisim.visualization.debug_primitives import quat_from_z_axis
         from unisim.backend.base import DebugPrimitive
-        from unilab.visualization.debug_primitives import quat_from_z_axis
 
         def _line(start, end, rgba):
             delta = np.asarray(end, dtype=np.float64) - np.asarray(start, dtype=np.float64)
