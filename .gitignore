@@ -22,3 +22,6 @@ outputs/
 # Local data
 .cache/
 data/
+
+train_rsl_rl.log
+.DS_Store
