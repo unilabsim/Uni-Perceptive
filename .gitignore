@@ -23,3 +23,10 @@ outputs/
 # Local data
 .cache/
 data/
+
+# Physics preprocessing caches
+.coacd_cache/
+.transform_cache/
+
+train_rsl_rl.log
+.DS_Store

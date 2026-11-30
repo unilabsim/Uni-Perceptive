@@ -20,10 +20,10 @@ UniPerceptive 是 **UniLab** 上的 Unitree G1 感知导航任务，支持 **MuJ
 - **回合由 manager 项组成**：每次重置采样一个目标并摆放三个箱子。靠近、到达、碰撞、摔倒、时间和指令平滑是分开的奖励项。到达、碰撞和摔倒结束回合。`uniperceptive train` 和 `uniperceptive eval` 在 UniLab 上跑这个任务。
 
 <p align="center">
-  <a href="docs/assets/navigation_play.mp4"><img src="docs/assets/navigation_play.gif" alt="G1 在橙色障碍箱之间行走" width="95%"></a>
+  <img src="docs/assets/navigation_play.gif" alt="G1 在橙色障碍箱之间行走" width="95%">
 </p>
 
-<p align="center"><em>第 4500 次迭代策略在 MuJoCo 上的回放。橙色方块是障碍，红点是目标，绿线是躯干射线。点击图片查看 MP4。</em></p>
+<p align="center"><em>第 4500 次迭代策略在 MuJoCo 上的回放。橙色方块是障碍，红点是目标，绿线是躯干射线。</em></p>
 
 低层网络是官方 G1 速度 ONNX（`policy.onnx` 与 `deploy.yaml`），本仓库不训练它。
 
@@ -125,7 +125,7 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive eval \
 
 视频写入 `checkpoints/g1_navigation_mjwarp/play_video.mp4`，包含策略回放、红色目标点和绿色射线命中。评估默认显示一个环境，显示间距为 12 米。如需九宫格，添加 `training.play_env_num=9 training.render_spacing=12`。`ray_show` 也可作为 `show_rays` 的别名。
 
-需要交互窗口时，将 `training.play_render_mode=record` 改成 `training.play_render_mode=interactive`。浏览器回放使用 `training.play_render_mode=viser`。
+无桌面的 NVIDIA 服务器录像时先设置 `MUJOCO_GL=egl`。需要交互窗口时，将 `training.play_render_mode=record` 改成 `training.play_render_mode=interactive`。浏览器回放使用 `training.play_render_mode=viser`。
 
 评估自己最新一次训练得到的 checkpoint：
 

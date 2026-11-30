@@ -56,9 +56,8 @@ The seed labels are 42 / 1 / 1.
 
 中文口径说明：汇总图中的“末段”统一取第 4,500 轮之后的记录均值，成功占比由
 训练终止计数计算。原 Canvas 中部分末点数值与末段均值混用，此次已根据原始
-日志统一。每组为单次训练，碰撞判定范围不同。完整历史分析见
-[`navigation_training_comparison_zh.md`](navigation_training_comparison_zh.md)；
-该旧文档记录了前两组实验。
+日志统一。每组为单次训练，碰撞判定范围不同。用于重画图表的数值已保存到
+随仓库提供的 JSON 快照中。
 
 ## Regenerate
 

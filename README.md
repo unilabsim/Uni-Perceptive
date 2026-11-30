@@ -20,10 +20,10 @@ UniPerceptive is a perceptive-navigation task for the Unitree G1 on **UniLab**, 
 - **The episode is manager terms**: each reset samples a goal and places three boxes. Progress, arrival, collision, falling, time, and command smoothness are separate reward terms. Success, collision, and falling end the episode. `uniperceptive train` and `uniperceptive eval` run this task on UniLab.
 
 <p align="center">
-  <a href="docs/assets/navigation_play.mp4"><img src="docs/assets/navigation_play.gif" alt="G1 walking through orange obstacle boxes" width="95%"></a>
+  <img src="docs/assets/navigation_play.gif" alt="G1 walking through orange obstacle boxes" width="95%">
 </p>
 
-<p align="center"><em>MuJoCo playback of the iteration-4500 policy. Orange boxes are obstacles, red markers are goals, and the green scan is the torso raycaster. Click the image to view the MP4.</em></p>
+<p align="center"><em>MuJoCo playback of the iteration-4500 policy. Orange boxes are obstacles, red markers are goals, and the green scan is the torso raycaster.</em></p>
 
 The low-level graph is the official Unitree G1 velocity ONNX (`policy.onnx` + `deploy.yaml`) and is not trained here.
 
@@ -125,7 +125,7 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive eval \
 
 This records `checkpoints/g1_navigation_mjwarp/play_video.mp4` with the policy, red goals, and green ray hits. Evaluation defaults to one environment with 12 m display spacing. For a nine-environment grid, add `training.play_env_num=9 training.render_spacing=12`. The CLI also accepts `ray_show` as an alias for `show_rays`.
 
-For an interactive window, replace `training.play_render_mode=record` with `training.play_render_mode=interactive`. Browser playback uses `training.play_render_mode=viser`.
+On a headless NVIDIA machine, set `MUJOCO_GL=egl` before recording. For an interactive window, replace `training.play_render_mode=record` with `training.play_render_mode=interactive`. Browser playback uses `training.play_render_mode=viser`.
 
 To evaluate your newest training checkpoint:
 
