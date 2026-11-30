@@ -24,7 +24,6 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import torch
-
 from unilab.base.backend_factory import create_backend, env_backend_kwargs
 from unilab.envs.manager_based_rl_env import (
     ManagerBasedRlEnv as _ConcreteManagerBasedRlEnv,
@@ -34,14 +33,16 @@ from unilab.envs.manager_based_rl_env import (
     _resolve_backend_entity_contract,
 )
 from unilab.envs.mdp.actions.actions import JointPositionActionCfg
-from unilab.utils.math import quat_apply_inverse
 from unilab.managers.action_manager import ActionTerm, ActionTermCfg
 from unilab.managers.manager_base import ManagerTermBaseCfg
-from uniperceptive.tasks.navigation.mdp import read_obstacle_contacts
+from unilab.utils.math import quat_apply_inverse
+
 from uniperceptive.tasks.navigation.low_level import (
     OFFICIAL_JOINT_ORDER,
     UnitreeOnnxLocomotion,
+    UnitreeTorchLocomotion,
 )
+from uniperceptive.tasks.navigation.mdp import read_obstacle_contacts
 from uniperceptive.tasks.navigation.ray_observation import (
     NormalizedRayScan,
     clearer_side_speed,
@@ -83,12 +84,16 @@ class NavigationAction(ActionTerm):
     def __init__(self, cfg: NavigationActionCfg, env: ManagerBasedRlEnv):
         super().__init__(cfg, env)
         self._device = torch.device(env.device)
-        if cfg.backend != "unitree_onnx":
+        if cfg.backend not in ("unitree_onnx", "unitree_torch"):
             raise ValueError(
-                "UniLab navigation port supports backend='unitree_onnx' only; "
+                "Navigation low-level backend must be 'unitree_onnx' or 'unitree_torch'; "
                 f"got {cfg.backend!r}"
             )
-        self.policy = UnitreeOnnxLocomotion(cfg.checkpoint or None, device=str(self._device))
+        policy_cls = {
+            "unitree_onnx": UnitreeOnnxLocomotion,
+            "unitree_torch": UnitreeTorchLocomotion,
+        }[cfg.backend]
+        self.policy = policy_cls(cfg.checkpoint or None, device=str(self._device))
         entity = self._entity
         local_joint_names = tuple(name.split("/", 1)[-1] for name in entity.joint_names)
         if local_joint_names != OFFICIAL_JOINT_ORDER:
@@ -194,25 +199,26 @@ class NavigationAction(ActionTerm):
 
         Goal spheres and hit rays are ``DebugPrimitive`` values so both the
         interactive viewer and the offline video renderer can draw them. Only
-        hit rays render, as a green arrow to the hit plus a small endpoint
+        hit rays render, as a thin green segment to the hit plus a small endpoint
         dot; misses draw nothing. Poses are environment local.
         """
         if not self.cfg.log_goal:
             return None
         import numpy as np
         from unisim.backend.base import DebugPrimitive
-        from unilab.visualization.debug_primitives import quat_from_z_axis
+        from unisim.visualization.debug_primitives import quat_from_z_axis
 
         def _line(start, end, rgba):
             delta = np.asarray(end, dtype=np.float64) - np.asarray(start, dtype=np.float64)
             length = float(np.linalg.norm(delta))
             if length < 1e-6:
                 return None
+            midpoint = (np.asarray(start) + np.asarray(end)) / 2
             return DebugPrimitive(
-                kind="arrow",
-                pos=tuple(float(v) for v in start),
+                kind="box",
+                pos=tuple(float(v) for v in midpoint),
                 quat=quat_from_z_axis(delta),
-                size=(length,),
+                size=(0.005, 0.005, length / 2),
                 rgba=tuple(float(v) for v in rgba),
             )
 
@@ -409,7 +415,7 @@ class NavigationAction(ActionTerm):
         read_plan = self._env.scene.read_plan
         joint = read_plan.joint_tensor_view(self._entity)
         body = read_plan.body_tensor_view(self._entity, ("robot/pelvis",))
-        pos_w, quat_w = body.pos_w[:, 0, :], body.quat_w[:, 0, :]
+        quat_w = body.quat_w[:, 0, :]
         ang_vel_b = quat_apply_inverse(quat_w, body.ang_vel_w[:, 0, :])
         gravity = self._entity.data.gravity_vec_w(self._device)
         if gravity.ndim == 1:
@@ -541,12 +547,15 @@ class NavigationManagerBasedEnv(_ConcreteManagerBasedRlEnv):
         read_plan = self.scene.read_plan
         assert read_plan is not None
         timing: dict[str, float] = {}
+        completion = None
 
         def _chunk() -> None:
+            nonlocal completion
             result = self.backend.step_tensor(ctrl, term.low_substeps)
             if result is not None:
                 for name, value in result.get("timing", {}).items():
                     timing[name] = timing.get(name, 0.0) + value
+                completion = result.get("completion", completion)
             read_plan.invalidate()
             read_plan.refresh()
             term.obstacle_contact.logical_or_(read_obstacle_contacts(self))
@@ -555,7 +564,8 @@ class NavigationManagerBasedEnv(_ConcreteManagerBasedRlEnv):
             _chunk()
             term.apply_actions()
         _chunk()
-        return {"timing": timing}
+        # The final stream-ordered receipt covers all chunks in this interval.
+        return {"timing": timing, "completion": completion}
 
     def get_playback_debug_overlays(self):
         """Include action-term overlays (the base aggregates command terms only)."""
@@ -622,8 +632,10 @@ def make_navigation_env(
     base_name, body_state_requested, tracked_body_names = _resolve_backend_entity_contract(cfg)
     backend_kwargs = env_backend_kwargs(cfg)
     backend_kwargs["base_name"] = base_name
-    if backend_type == "mujoco" and tracked_body_names is not None:
+    if backend_type in {"mujoco", "mjwarp"} and tracked_body_names is not None:
         backend_kwargs["tracked_body_names"] = tracked_body_names
+        if backend_type == "mjwarp":
+            backend_kwargs["add_body_sensors"] = True
 
     backend = create_backend(
         backend_type,

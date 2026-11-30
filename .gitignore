@@ -15,6 +15,7 @@ dist/
 # Training logs and checkpoints: checkpoints ship as GitHub release assets,
 # never in git.
 logs/
+checkpoints/
 outputs/
 *.pt
 *.onnx.data

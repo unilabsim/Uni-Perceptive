@@ -14,8 +14,7 @@ import weakref
 from typing import TYPE_CHECKING, Any
 
 import torch
-
-from unilab.envs.mdp.ray_observation import RayPatternCfg, RayCameraPatternCfg, RayScan
+from unilab.envs.mdp.ray_observation import RayCameraPatternCfg, RayPatternCfg, RayScan
 
 if TYPE_CHECKING:
     from unilab.managers.types import ManagerBasedRlEnv
@@ -140,6 +139,10 @@ class NormalizedRayScan(RayScan):
         import numpy as np
 
         distances = self.raw_distances(env).detach().cpu().numpy()
+        # The actor/critic may own this step's shared distance trace. Refresh
+        # this debug instance's ray buffers even when it reused those distances.
+        pose = self._refresh_full_pose(env.scene.read_plan)
+        self._refresh_attachment_rays(pose)
         origins = self._ray_origins.detach().cpu().numpy()
         directions = self._ray_directions.detach().cpu().numpy()
         endpoints = origins + directions * distances[:, :, None]

@@ -33,6 +33,13 @@ def build_command(
     sim: str,
     overrides: Sequence[str] = (),
 ) -> list[str]:
+    # Accept the older ray_show spelling without adding a checkpoint-contract field.
+    overrides = tuple(
+        item.replace("env.actions.navigation.ray_show=", "env.actions.navigation.show_rays=", 1)
+        if item.lstrip("+~").startswith("env.actions.navigation.ray_show=")
+        else item
+        for item in overrides
+    )
     if algo not in _SUPPORTED_ALGOS:
         choices = ", ".join(sorted(_SUPPORTED_ALGOS))
         raise SystemExit(f"unsupported algo={algo!r}; choose one of: {choices}")
