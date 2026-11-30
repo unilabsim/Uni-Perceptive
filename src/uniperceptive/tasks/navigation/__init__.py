@@ -13,6 +13,7 @@ from .manager_terms import NavigationManagerBasedEnv, make_navigation_env
 
 registry.register_env_config("G1NavigationRayCastUnitree", ManagerBasedRlEnvCfg)
 registry.register_env("G1NavigationRayCastUnitree", make_navigation_env, sim_backend="mujoco")
+registry.register_env("G1NavigationRayCastUnitree", make_navigation_env, sim_backend="mjwarp")
 
 __all__ = [
     "NavigationManagerBasedEnv",

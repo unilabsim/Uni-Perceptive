@@ -11,16 +11,16 @@ algo:
   # UniLab 1.6.4 ships a legacy default for this removed PPO option.
   resume: null
 
+training:
+  play_env_num: 1
+  # The offline renderer reads training.render_spacing before env.render_spacing.
+  render_spacing: 12.0
+
 env:
   scene:
     default_keyframe_name: stand
     primary_entity: robot
     entity_assets:
-      - name: floor
-        source:
-          model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/floor_entity.xml
-        kind: rigid
-        root_mode: fixed
       - name: robot
         source:
           model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/g1.xml
@@ -28,6 +28,12 @@ env:
         initial_state:
           position: [0.0, 0.0, 0.8]
           quaternion: [1.0, 0.0, 0.0, 0.0]
+      # UniSim 2.9's grid renderer identifies body 1 as the robot root.
+      - name: floor
+        source:
+          model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/floor_entity.xml
+        kind: rigid
+        root_mode: fixed
       - name: obstacle_0
         source:
           model_file: src/uniperceptive/assets/robots/g1/navigation_unitree/obstacle_box_entity_0.xml

@@ -15,6 +15,7 @@ dist/
 # Training logs and checkpoints: checkpoints ship as GitHub release assets,
 # never in git.
 logs/
+checkpoints/
 outputs/
 *.pt
 *.onnx.data
@@ -22,6 +23,10 @@ outputs/
 # Local data
 .cache/
 data/
+
+# Physics preprocessing caches
+.coacd_cache/
+.transform_cache/
 
 train_rsl_rl.log
 .DS_Store

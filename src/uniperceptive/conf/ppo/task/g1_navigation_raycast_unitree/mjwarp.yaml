@@ -1,0 +1,30 @@
+# @package _global_
+# GPU physics and frozen Unitree Torch low-level controller.
+defaults:
+  - /task/g1_navigation_raycast_unitree/base
+  - _self_
+
+training:
+  task_name: G1NavigationRayCastUnitree
+  sim_backend: mjwarp
+env:
+  actions:
+    navigation:
+      backend: unitree_torch
+algo:
+  num_envs: 256
+  num_steps_per_env: 24
+  algorithm:
+    gamma: 0.99
+    lam: 0.95
+  actor:
+    hidden_dims: [256, 128, 128]
+    activation: elu
+    obs_normalization: true
+  obs_groups:
+    actor:
+      - policy
+play_profile:
+  enabled: true
+  env:
+    render_spacing: 12.0

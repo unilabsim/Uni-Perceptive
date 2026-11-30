@@ -20,10 +20,10 @@ UniPerceptive 是 **UniLab** 上的 Unitree G1 感知导航任务，仿真后端
 - **回合由 manager 项组成**：每次重置采样一个目标并摆放三个箱子。靠近、到达、碰撞、摔倒、时间和指令平滑是分开的奖励项。到达、碰撞和摔倒结束回合。`uniperceptive train` 和 `uniperceptive eval` 在 UniLab 上跑这个任务。
 
 <p align="center">
-  <a href="docs/assets/navigation_play.mp4"><img src="docs/assets/navigation_play.gif" alt="G1 在橙色障碍箱之间行走" width="95%"></a>
+  <img src="docs/assets/navigation_play.gif" alt="G1 在橙色障碍箱之间行走" width="95%">
 </p>
 
-<p align="center"><em>第 4500 次迭代策略在 MuJoCo 上的回放。橙色方块是障碍，红点是目标，绿线是躯干射线。点击图片查看 MP4。</em></p>
+<p align="center"><em>第 4500 次迭代策略在 MuJoCo 上的回放。橙色方块是障碍，红点是目标，绿线是躯干射线。</em></p>
 
 低层网络是官方 G1 速度 ONNX（`policy.onnx` 与 `deploy.yaml`），本仓库不训练它。
 
@@ -85,7 +85,7 @@ uv sync --locked
 uv run --locked uniperceptive train --help
 ```
 
-`uv sync --locked` 按锁文件从 PyPI 安装 `unilab[mujoco,ray,unirl]==1.6.4`，其中 `unisim-core` 固定为 `2.9.0`。机器人 XML、网格和 `policy.onnx` 都已随本仓库提供。
+`uv sync --locked` 按锁文件从 PyPI 安装 `unilab[mujoco,ray,unirl]==1.6.4` 和 `rsl-rl-lib==5.5.2`，其中 `unisim-core` 固定为 `2.9.0`。该 RSL-RL 版本支持 UniLab 1.6.4 使用的 `action_std` 日志参数。机器人 XML、网格和 `policy.onnx` 都已随本仓库提供。
 
 ## 训练
 
@@ -103,7 +103,15 @@ CUDA_VISIBLE_DEVICES=0 uv run uniperceptive train \
   training.no_play=true algo.num_envs=64 algo.max_iterations=50
 ```
 
-权重不进 git。本仓库公开之后，会像 [Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic) 一样用 `/releases/download/checkpoints-v1/<file>.pt` 发 GitHub Release。
+默认的 `--sim mujoco` owner 跑 MuJoCo CPU 后端。要跑更快的 GPU 后端，用 `--sim mjwarp` 训练：`mjwarp.yaml` owner 把物理切到 mujoco-warp，低层控制器切到 GPU 原生的 Torch MLP（`unitree_torch`），默认 256 个并行环境。日志和 checkpoint 写到 `<时间戳>_mjwarp/`：
+
+```bash
+CUDA_VISIBLE_DEVICES=0 uv run uniperceptive train \
+  --algo ppo --task g1_navigation_raycast_unitree --sim mjwarp -- \
+  training.no_play=true
+```
+
+权重不进 git，以 GitHub Release 资产的形式发布在 [`checkpoints-v1` release](https://github.com/unilabsim/Uni-Perceptive/releases/tag/checkpoints-v1) 上，与 [Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic) 一致。
 
 ## 评估与回放
 
@@ -149,11 +157,32 @@ CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
   algo.load_run=/绝对路径/converted algo.checkpoint=5000
 ```
 
+## 已发布的 checkpoint
+
+`checkpoints-v1` release 还提供了更快的 MJWarp 策略（`g1_navigation_mjwarp_4999.tar.gz`，run `2026-11-19_06-49-09_mjwarp`，第 4999 次迭代）。下载校验后用 `--sim mjwarp` 评估：
+
+```bash
+uv run python -m uniperceptive.scripts.download_navigation_checkpoint
+
+CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
+  --algo ppo --task g1_navigation_raycast_unitree --sim mjwarp -- \
+  training.play_only=true training.play_steps=400 \
+  algo.load_run=checkpoints/g1_navigation_mjwarp algo.checkpoint=4999
+```
+
 交互窗口里想看策略实际读到的 16×32 距离图，用 `play_ray_probe.py`。关掉窗口即停止。
 
 ## 结果
 
-回放是在包含 [#2592](https://github.com/Motphys/UniLab/pull/2592)、[#2600](https://github.com/Motphys/UniLab/pull/2600)、[#2601](https://github.com/Motphys/UniLab/pull/2601) 的 UniLab `main` 上检查的。这里还没有成功率表。
+三组服务器实验均训练 G1 射线避障任务 **5,000 轮 PPO**，使用 **256 个并行环境**，每轮采集 **24 步**，共 3,072 万环境步。Uni-Perceptive 的 MJWarp 版本全程平均达到 **3,975 环境步/秒**，每轮采集 **1.37 秒**，总训练耗时约 **2.2 小时**。InstinctMJ 对应为 **1,991 环境步/秒、2.96 秒、4.4 小时**，MuJoCo CPU 版本为 **1,613 环境步/秒、3.61 秒、5.3 小时**。
+
+![InstinctMJ 与 Uni-Perceptive MuJoCo、MJWarp 的 G1 导航训练汇总](docs/assets/navigation_results.png)
+
+按第 4,500 轮之后的终止计数计算，InstinctMJ、MuJoCo 和 MJWarp 的末段成功占比分别为 **99.96%、99.09% 和 98.38%**。下图展示三次训练的回报、动作标准差、吞吐和回合长度。
+
+![三组 G1 导航训练的回报、动作标准差、吞吐和回合长度曲线](docs/assets/navigation_training_curves.png)
+
+### 回放验证
 
 | checkpoint | 来源 | 已检查的内容 |
 |---|---|---|

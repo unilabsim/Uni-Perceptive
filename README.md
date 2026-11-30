@@ -20,10 +20,10 @@ UniPerceptive is a perceptive-navigation task for the Unitree G1 on **UniLab**, 
 - **The episode is manager terms**: each reset samples a goal and places three boxes. Progress, arrival, collision, falling, time, and command smoothness are separate reward terms. Success, collision, and falling end the episode. `uniperceptive train` and `uniperceptive eval` run this task on UniLab.
 
 <p align="center">
-  <a href="docs/assets/navigation_play.mp4"><img src="docs/assets/navigation_play.gif" alt="G1 walking through orange obstacle boxes" width="95%"></a>
+  <img src="docs/assets/navigation_play.gif" alt="G1 walking through orange obstacle boxes" width="95%">
 </p>
 
-<p align="center"><em>MuJoCo playback of the iteration-4500 policy. Orange boxes are obstacles, red markers are goals, and the green scan is the torso raycaster. Click the image to view the MP4.</em></p>
+<p align="center"><em>MuJoCo playback of the iteration-4500 policy. Orange boxes are obstacles, red markers are goals, and the green scan is the torso raycaster.</em></p>
 
 The low-level graph is the official Unitree G1 velocity ONNX (`policy.onnx` + `deploy.yaml`) and is not trained here.
 
@@ -85,7 +85,7 @@ uv sync --locked
 uv run --locked uniperceptive train --help
 ```
 
-`uv sync --locked` installs `unilab[mujoco,ray,unirl]==1.6.4` from PyPI using the lockfile, with `unisim-core` pinned to `2.9.0`. The repository includes the robot XML, meshes, and `policy.onnx`.
+`uv sync --locked` installs `unilab[mujoco,ray,unirl]==1.6.4` and `rsl-rl-lib==5.5.2` from PyPI, with `unisim-core` pinned to `2.9.0`. This RSL-RL version supports UniLab 1.6.4's `action_std` logging argument. The repository includes the robot XML, meshes, and `policy.onnx`.
 
 ## Training
 
@@ -103,7 +103,15 @@ CUDA_VISIBLE_DEVICES=0 uv run uniperceptive train \
   training.no_play=true algo.num_envs=64 algo.max_iterations=50
 ```
 
-Checkpoints are not committed. They are published as GitHub release assets once this repository exists, using the same `/releases/download/checkpoints-v1/<file>.pt` links as [Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic).
+The default `--sim mujoco` owner runs the MuJoCo CPU backend. For the faster GPU backend, train with `--sim mjwarp`: the `mjwarp.yaml` owner switches physics to mujoco-warp and the low-level controller to the GPU-native Torch MLP (`unitree_torch`), with 256 parallel environments by default. Logs and checkpoints go to `<timestamp>_mjwarp/`:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 uv run uniperceptive train \
+  --algo ppo --task g1_navigation_raycast_unitree --sim mjwarp -- \
+  training.no_play=true
+```
+
+Checkpoints are not committed. They ship as GitHub release assets on the [`checkpoints-v1` release](https://github.com/unilabsim/Uni-Perceptive/releases/tag/checkpoints-v1), following [Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic).
 
 ## Evaluation and playback
 
@@ -149,11 +157,32 @@ CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
   algo.load_run=/absolute/path/to/converted algo.checkpoint=5000
 ```
 
+## Released checkpoint
+
+The `checkpoints-v1` release also ships the faster MJWarp policy (`g1_navigation_mjwarp_4999.tar.gz`, run `2026-11-19_06-49-09_mjwarp`, iteration 4999). Download and verify it, then evaluate with `--sim mjwarp`:
+
+```bash
+uv run python -m uniperceptive.scripts.download_navigation_checkpoint
+
+CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
+  --algo ppo --task g1_navigation_raycast_unitree --sim mjwarp -- \
+  training.play_only=true training.play_steps=400 \
+  algo.load_run=checkpoints/g1_navigation_mjwarp algo.checkpoint=4999
+```
+
 `play_ray_probe.py` draws the 16×32 distance image the policy actually sees during an interactive window. Close the window to stop.
 
 ## Results
 
-Playback was checked on MuJoCo against UniLab `main` after [#2592](https://github.com/Motphys/UniLab/pull/2592), [#2600](https://github.com/Motphys/UniLab/pull/2600), and [#2601](https://github.com/Motphys/UniLab/pull/2601). No success-rate table is reported here yet.
+Three archived server runs each trained G1 raycast navigation for **5,000 PPO iterations**, with **256 parallel environments** and **24 steps per iteration** (30.72M environment steps). Uni-Perceptive's MJWarp run averaged **3,975 environment steps/s**, **1.37 s collection time per iteration**, and **2.2 h total training time**. InstinctMJ recorded **1,991 environment steps/s**, **2.96 s**, and **4.4 h**. The MuJoCo CPU run recorded **1,613 environment steps/s**, **3.61 s**, and **5.3 h**.
+
+![G1 navigation training summary for InstinctMJ, Uni-Perceptive MuJoCo and MJWarp](docs/assets/navigation_results.png)
+
+The late-training success fractions were **99.96% / 99.09% / 98.38%** for InstinctMJ / MuJoCo / MJWarp, computed from termination counters after iteration 4,500. The plots below show recorded return, action standard deviation, throughput, and episode length.
+
+![G1 navigation training curves from three archived TensorBoard runs](docs/assets/navigation_training_curves.png)
+
+### Playback checks
 
 | checkpoint | origin | what was checked |
 |---|---|---|
