@@ -10,18 +10,11 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "UniPerceptive Authors" }]
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.14"
 dependencies = [
-    # The advance_physics hook and interactive.sim2sim/play_key_hook support
-    # merged in Motphys/UniLab#2592; switch to `unilab[mujoco,ray]>=1.6.0`
-    # once that release is published on PyPI. During mjwarp bring-up the
-    # [tool.uv.sources] block below pins this to the local UniLab checkout
-    # (branch fix/device-resident-packet-per-field-axes); upstream it is
-    # git+https://github.com/Motphys/UniLab.
-    "unilab[mujoco,mjwarp,ray,unirl]>=1.5.9",
-    # Declared directly so the [tool.uv.sources] path override below applies;
-    # the version stays aligned with unilab's own unisim-core pin.
-    "unisim-core==2.7.1",
+    "unilab[mujoco,mjwarp,ray,unirl]==1.6.4",
+    # Task code also imports UniSim directly. Match UniLab's pin.
+    "unisim-core==2.9.0",
     "onnx>=1.17",
     "onnxruntime>=1.17",
     "PyYAML>=6.0",
@@ -41,14 +34,6 @@ dependencies = [
 
 [project.scripts]
 uniperceptive = "uniperceptive.cli:main"
-
-# Development overrides: unilab / unisim-core resolve from the upstream
-# branches that carry the mjwarp backend fixes (packed-reset mocap writes,
-# per-field packet body axes, fused tracked reads and batched mocap commits).
-# Revert both to upstream once merged.
-[tool.uv.sources]
-unisim-core = { git = "https://github.com/unilabsim/unisim", branch = "feat/mjwarp-packed-reset-mocap" }
-unilab = { git = "https://github.com/hhhappyshow/Perceptive_UniLab", branch = "fix/device-resident-packet-per-field-axes" }
 
 [project.entry-points."unilab.tasks"]
 uniperceptive = "uniperceptive.tasks"

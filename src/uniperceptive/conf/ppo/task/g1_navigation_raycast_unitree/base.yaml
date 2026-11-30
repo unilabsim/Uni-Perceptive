@@ -7,6 +7,10 @@
 # (sim_dt 0.005, ctrl_dt 0.1, 20 substeps). Every PPO action takes effect; the
 # owner's advance_physics replays the 50 Hz low-level decimation inside the
 # interval and latches obstacle contact across it.
+algo:
+  # UniLab 1.6.4 ships a legacy default for this removed PPO option.
+  resume: null
+
 env:
   scene:
     default_keyframe_name: stand
