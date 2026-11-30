@@ -25,7 +25,7 @@ UniPerceptive is a perceptive-navigation task for the Unitree G1 on **UniLab**, 
 
 <p align="center"><em>MuJoCo playback of the iteration-4500 policy. Orange boxes are obstacles, red markers are goals, and the green scan is the torso raycaster. Click the image to view the MP4.</em></p>
 
-The low-level graph is the official Unitree G1 velocity ONNX (`policy.onnx` + `deploy.yaml`) and is not trained here. Training and playback use UniLab `main`: `advance_physics` ([#2592](https://github.com/Motphys/UniLab/pull/2592)), the training-teardown fix ([#2600](https://github.com/Motphys/UniLab/pull/2600)), and the `uniray` caster ([#2601](https://github.com/Motphys/UniLab/pull/2601)).
+The low-level graph is the official Unitree G1 velocity ONNX (`policy.onnx` + `deploy.yaml`) and is not trained here.
 
 ## Repository Structure
 
@@ -76,16 +76,16 @@ Rewards, episode length, and resets stay on the 0.1 s boundary. Contact with a b
 
 ## Installation
 
-Linux, Python 3.10–3.13, and [uv](https://docs.astral.sh/uv/). Training needs a CUDA GPU. Run every command from the repository root.
+Requires Linux, Python 3.11–3.13, and [uv](https://docs.astral.sh/uv/). Training also needs a CUDA GPU. Run every command from the repository root.
 
 ```bash
 git clone https://github.com/unilabsim/Uni-Perceptive.git
 cd Uni-Perceptive
-uv sync
-uv run uniperceptive train --help
+uv sync --locked
+uv run --locked uniperceptive train --help
 ```
 
-`uv sync` installs `unilab[mujoco,ray]` from `Motphys/UniLab` `main`. That branch already has `advance_physics` ([#2592](https://github.com/Motphys/UniLab/pull/2592)), the training-teardown fix ([#2600](https://github.com/Motphys/UniLab/pull/2600)), and the `uni_ray` caster alias ([#2601](https://github.com/Motphys/UniLab/pull/2601)). Robot XML, meshes, and `policy.onnx` are already in this repository; there is no separate asset download.
+`uv sync --locked` installs `unilab[mujoco,ray,unirl]==1.6.4` from PyPI using the lockfile, with `unisim-core` pinned to `2.9.0`. The repository includes the robot XML, meshes, and `policy.onnx`.
 
 ## Training
 

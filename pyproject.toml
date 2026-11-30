@@ -10,12 +10,9 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "UniPerceptive Authors" }]
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.14"
 dependencies = [
-    # The advance_physics hook and interactive.sim2sim/play_key_hook support
-    # merged in Motphys/UniLab#2592; switch to `unilab[mujoco,ray]>=1.6.0`
-    # once that release is published on PyPI.
-    "unilab[mujoco,ray,unirl] @ git+https://github.com/Motphys/UniLab",
+    "unilab[mujoco,ray,unirl]==1.6.4",
     "onnx>=1.17",
     "onnxruntime>=1.17",
     "PyYAML>=6.0",
@@ -32,7 +29,7 @@ dev = ["pytest>=8.0", "ruff>=0.14", "mypy>=1.16", "pyright>=1.1.408"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 src = ["src"]
 
 [tool.ruff.lint]
@@ -40,7 +37,7 @@ select = ["E", "F", "I", "N", "W"]
 ignore = ["E501", "N806", "E402", "F401", "N801", "F821", "E741", "N802", "N803", "N812"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
@@ -53,7 +50,7 @@ markers = ["slow: long-running training or production backend tests"]
 addopts = "--tb=short -m 'not slow'"
 
 [tool.pyright]
-pythonVersion = "3.10"
+pythonVersion = "3.11"
 venvPath = "."
 venv = ".venv"
 include = ["src/uniperceptive"]

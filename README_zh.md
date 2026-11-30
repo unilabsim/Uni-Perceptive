@@ -25,7 +25,7 @@ UniPerceptive 是 **UniLab** 上的 Unitree G1 感知导航任务，仿真后端
 
 <p align="center"><em>第 4500 次迭代策略在 MuJoCo 上的回放。橙色方块是障碍，红点是目标，绿线是躯干射线。点击图片查看 MP4。</em></p>
 
-低层网络是官方 G1 速度 ONNX（`policy.onnx` 与 `deploy.yaml`），本仓库不训练它。训练和回放使用 UniLab `main`：`advance_physics`（[#2592](https://github.com/Motphys/UniLab/pull/2592)）、训练收尾修复（[#2600](https://github.com/Motphys/UniLab/pull/2600)）和 `uniray`（[#2601](https://github.com/Motphys/UniLab/pull/2601)）。
+低层网络是官方 G1 速度 ONNX（`policy.onnx` 与 `deploy.yaml`），本仓库不训练它。
 
 ## 仓库结构
 
@@ -76,16 +76,16 @@ MuJoCo 步进  ──►  新的躯干位姿  ──►  下一次射线扫描
 
 ## 安装
 
-环境：Linux、Python 3.10–3.13、[uv](https://docs.astral.sh/uv/)。训练需要 CUDA GPU。命令都在仓库根目录执行。
+需要 Linux、Python 3.11–3.13 和 [uv](https://docs.astral.sh/uv/)。训练还需要 CUDA GPU。命令都在仓库根目录执行。
 
 ```bash
 git clone https://github.com/unilabsim/Uni-Perceptive.git
 cd Uni-Perceptive
-uv sync
-uv run uniperceptive train --help
+uv sync --locked
+uv run --locked uniperceptive train --help
 ```
 
-`uv sync` 会从 `Motphys/UniLab` 的 `main` 安装 `unilab[mujoco,ray]`。`main` 已包含 `advance_physics`（[#2592](https://github.com/Motphys/UniLab/pull/2592)）、训练收尾修复（[#2600](https://github.com/Motphys/UniLab/pull/2600)）和 `uni_ray` 别名（[#2601](https://github.com/Motphys/UniLab/pull/2601)）。机器人 XML、网格和 `policy.onnx` 已经在本仓库里，不用再下载资产。
+`uv sync --locked` 按锁文件从 PyPI 安装 `unilab[mujoco,ray,unirl]==1.6.4`，其中 `unisim-core` 固定为 `2.9.0`。机器人 XML、网格和 `policy.onnx` 都已随本仓库提供。
 
 ## 训练
 
