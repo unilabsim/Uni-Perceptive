@@ -136,7 +136,8 @@ Three archived server runs each trained G1 raycast navigation for **5,000 PPO it
 
 The success fractions were **99.96% / 99.09% / 98.38%** for InstinctMJ / MuJoCo / MJWarp, computed from termination counters after iteration 4,500. The plots below show recorded return, action standard deviation, throughput, and episode length.
 
-![G1 navigation training curves from three archived TensorBoard runs](vscode-file://vscode-app/home/zhong/Perceptive-UniLab/docs/assets/navigation_training_curves.png)
+![G1 navigation training curves](docs/assets/navigation_training_curves.png)
+
 Uni-Perceptive's MJWarp run averaged **3,975 environment steps/s**, **1.37 s collection time per iteration**, and **2.2 h total training time**. InstinctMJ recorded **1,991 environment steps/s**, **2.96 s**, and **4.4 h**. The MuJoCo CPU run recorded **1,613 environment steps/s**, **3.61 s**, and **5.3 h**.
 
 ![G1 navigation training summary for InstinctMJ, Uni-Perceptive MuJoCo and MJWarp](docs/assets/navigation_results.png)
