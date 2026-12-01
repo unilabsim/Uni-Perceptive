@@ -86,15 +86,15 @@ uv run --locked uniperceptive train --help
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
   --algo ppo --task g1_navigation_raycast_unitree --sim mjwarp -- \
-  training.no_play=true algo.num_envs=256 algo.max_iterations=5000
+  algo.num_envs=256 algo.max_iterations=5000
 ```
 
-MJWarp runs physics and the frozen Torch locomotion policy on the GPU. Logs and checkpoints are written to `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<timestamp>_mjwarp/`. For a short installation check:
+MJWarp runs physics and the frozen Torch locomotion policy on the GPU. Training writes logs and checkpoints to `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<timestamp>_mjwarp/` and skips automatic playback by default. For a short installation check:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
   --algo ppo --task g1_navigation_raycast_unitree --sim mjwarp -- \
-  training.no_play=true algo.num_envs=64 algo.max_iterations=10
+  algo.num_envs=64 algo.max_iterations=10
 ```
 
 Use `--sim mujoco` for CPU physics with the ONNX locomotion controller. To resume a run, add `algo.load_run=<run_directory> algo.checkpoint=<iteration>`.
@@ -103,7 +103,7 @@ The trained [MJWarp checkpoint](https://github.com/unilabsim/Uni-Perceptive/rele
 
 ## Evaluation and playback
 
-Download the released policy into `checkpoints/g1_navigation_mjwarp/`. The downloader verifies SHA256 checksums and reuses an existing valid download.
+MJWarp evaluation defaults to recording a video. Download the released policy into `checkpoints/g1_navigation_mjwarp/`. The downloader verifies SHA256 checksums and reuses an existing valid download.
 
 ```bash
 uv run --locked python -m uniperceptive.scripts.download_navigation_checkpoint

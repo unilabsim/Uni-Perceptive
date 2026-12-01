@@ -12,6 +12,8 @@ algo:
   resume: null
 
 training:
+  # Training saves checkpoints; playback is a separate evaluation step.
+  no_play: true
   play_env_num: 1
   # The offline renderer reads training.render_spacing before env.render_spacing.
   render_spacing: 12.0

@@ -7,6 +7,7 @@ defaults:
 training:
   task_name: G1NavigationRayCastUnitree
   sim_backend: mjwarp
+  play_render_mode: record
 env:
   actions:
     navigation:

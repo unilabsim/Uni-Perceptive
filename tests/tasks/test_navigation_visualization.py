@@ -1,6 +1,7 @@
 """Playback regressions for UniLab 1.6.4 / UniSim 2.9."""
 
 from contextlib import nullcontext
+from importlib.resources import files
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -8,6 +9,7 @@ from unittest.mock import Mock
 import numpy as np
 import pytest
 import torch
+from hydra import compose, initialize_config_dir
 from omegaconf import OmegaConf
 
 from uniperceptive.cli import build_command
@@ -191,6 +193,30 @@ def test_playback_spacing_reaches_the_renderer(backend: str) -> None:
     )
     assert cfg.training.play_env_num == 1
     assert cfg.training.render_spacing == 12.0
+
+
+@pytest.mark.parametrize("backend", ["mujoco", "mjwarp"])
+def test_navigation_skips_post_training_playback(backend: str) -> None:
+    from unilab.training.run import should_run_playback
+
+    with initialize_config_dir(
+        config_dir=str(files("unilab") / "conf" / "ppo"), version_base="1.3"
+    ):
+        cfg = compose(
+            config_name="config",
+            overrides=[
+                f"hydra.searchpath=[file://{TASK_CONFIG.parent.parent}]",
+                f"task=g1_navigation_raycast_unitree/{backend}",
+            ],
+        )
+    options = {
+        "no_play": cfg.training.no_play,
+        "play_render_mode": cfg.training.play_render_mode,
+    }
+    assert not should_run_playback(play_only=False, **options)
+    assert should_run_playback(play_only=True, **options)
+    if backend == "mjwarp":
+        assert cfg.training.play_render_mode == "record"
 
 
 def test_debug_overlay_imports_and_applies_env_origin_once() -> None:

@@ -93,15 +93,15 @@ uv run --locked uniperceptive train --help
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
   --algo ppo --task g1_navigation_raycast_unitree --sim mjwarp -- \
-  training.no_play=true algo.num_envs=256 algo.max_iterations=5000
+  algo.num_envs=256 algo.max_iterations=5000
 ```
 
-MJWarp 在 GPU 上运行物理仿真和冻结的 Torch 低层策略。日志和 checkpoint 写到 `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<时间戳>_mjwarp/`。首次安装后可以先短跑检查：
+MJWarp 在 GPU 上运行物理仿真和冻结的 Torch 低层策略。训练将日志和 checkpoint 写到 `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<时间戳>_mjwarp/`，默认跳过自动回放。首次安装后可以先短跑检查：
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
   --algo ppo --task g1_navigation_raycast_unitree --sim mjwarp -- \
-  training.no_play=true algo.num_envs=64 algo.max_iterations=10
+  algo.num_envs=64 algo.max_iterations=10
 ```
 
 使用 `--sim mujoco` 可以切换到 CPU 物理仿真和 ONNX 低层策略。续训时添加 `algo.load_run=<运行目录> algo.checkpoint=<迭代编号>`。
@@ -110,7 +110,7 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
 
 ## 评估与回放
 
-先将发布的策略下载到 `checkpoints/g1_navigation_mjwarp/`。下载器会校验 SHA256，并复用已有且校验通过的文件。
+MJWarp 评估默认录制视频。先将发布的策略下载到 `checkpoints/g1_navigation_mjwarp/`。下载器会校验 SHA256，并复用已有且校验通过的文件。
 
 ```bash
 uv run --locked python -m uniperceptive.scripts.download_navigation_checkpoint
