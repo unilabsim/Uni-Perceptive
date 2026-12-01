@@ -139,11 +139,11 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive eval \
 
 ## 结果
 
-三组服务器实验均训练 G1 射线避障任务 **5,000 轮 PPO**，使用 **256 个并行环境**，每轮采集 **24 步**，共 3,072 万环境步。Uni-Perceptive 的 MJWarp 版本全程平均达到 **3,975 环境步/秒**，每轮采集 **1.37 秒**，总训练耗时约 **2.2 小时**。InstinctMJ 对应为 **1,991 环境步/秒、2.96 秒、4.4 小时**，MuJoCo CPU 版本为 **1,613 环境步/秒、3.61 秒、5.3 小时**。
+G1 导航训练末段（第 4,500 轮之后），Uni-Perceptive 的 MJWarp 和 MuJoCo 版本成功率分别为 **98.38%** 和 **99.09%**，InstinctMJ 为 **99.96%**。
+
+三组各训练 5,000 轮 PPO。MJWarp 平均 **3,975 环境步/秒**，耗时 **2.2 小时**；MuJoCo 为 1,613 步/秒、5.3 小时，InstinctMJ 为 1,991 步/秒、4.4 小时。
 
 ![InstinctMJ 与 Uni-Perceptive MuJoCo、MJWarp 的 G1 导航训练汇总](docs/assets/navigation_results.png)
-
-按第 4,500 轮之后的终止计数计算，InstinctMJ、MuJoCo 和 MJWarp 的末段成功占比分别为 **99.96%、99.09% 和 98.38%**。下图展示三次训练的回报、动作标准差、吞吐和回合长度。
 
 ![三组 G1 导航训练的回报、动作标准差、吞吐和回合长度曲线](docs/assets/navigation_training_curves.png)
 
