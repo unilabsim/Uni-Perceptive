@@ -135,13 +135,6 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive eval \
   algo.load_run=-1 algo.checkpoint=-1 training.play_render_mode=record
 ```
 
-这个任务还住在 UniLab 里面时训练的 run，快照里的 import 路径是 `unilab.tasks.navigation`。回放前改写一次：
-
-```bash
-uv run python -m uniperceptive.scripts.migrate_core_run_config \
-  logs/rsl_rl_ppo/G1NavigationRayCastUnitree/2026-11-04_04-08-58_mujoco
-```
-
 交互窗口里想看策略实际读到的 16×32 距离图，用 `play_ray_probe.py`。关掉窗口即停止。
 
 ## 结果
@@ -154,9 +147,4 @@ uv run python -m uniperceptive.scripts.migrate_core_run_config \
 
 ![三组 G1 导航训练的回报、动作标准差、吞吐和回合长度曲线](docs/assets/navigation_training_curves.png)
 
-### 回放验证
 
-| checkpoint | 来源 | 已检查的内容 |
-|---|---|---|
-| `model_4999.pt` | 已发布的 MJWarp 策略，第 4999 次迭代 | 下载后可按上面的命令直接评估 |
-| `model_4500.pt` | 本任务，run `2026-11-04_04-08-58_mujoco`，第 4500 次迭代 | 能加载，走向目标，绕开箱子；见上方 GIF |

@@ -70,10 +70,21 @@ def build_command(
         generated.extend((f"training.sim_backend={sim}", "training.play_only=true"))
     if mode == "eval":
         generated.append("training.play_only=true")
+    module = _SUPPORTED_ALGOS[algo]
+    render_mode = next(
+        (
+            item.partition("=")[2].strip().strip("\"'").lower()
+            for item in reversed(overrides)
+            if _override_key(item) == "training.play_render_mode"
+        ),
+        None,
+    )
+    if mode == "eval" and render_mode == "viser":
+        module = "uniperceptive.scripts.eval_viser"
     return [
         sys.executable,
         "-m",
-        _SUPPORTED_ALGOS[algo],
+        module,
         "--config-dir",
         str(_config_dir(algo).parent),
         *generated,

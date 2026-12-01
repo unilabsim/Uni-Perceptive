@@ -135,13 +135,6 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive eval \
   algo.load_run=-1 algo.checkpoint=-1 training.play_render_mode=record
 ```
 
-Runs trained while this task still lived inside UniLab snapshot the import path `unilab.tasks.navigation`. Rewrite that path once, then play:
-
-```bash
-uv run python -m uniperceptive.scripts.migrate_core_run_config \
-  logs/rsl_rl_ppo/G1NavigationRayCastUnitree/2026-11-04_04-08-58_mujoco
-```
-
 `play_ray_probe.py` draws the 16×32 distance image the policy actually sees during an interactive window. Close the window to stop.
 
 ## Results

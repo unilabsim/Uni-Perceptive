@@ -1,7 +1,9 @@
 """Playback regressions for UniLab 1.6.4 / UniSim 2.9."""
 
+from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
@@ -27,12 +29,158 @@ def test_ray_show_alias_is_normalized_before_hydra() -> None:
         overrides=(
             "env.actions.navigation.log_goal=true",
             "env.actions.navigation.ray_show=true",
+            "training.play_render_mode=viser",
             "training.play_env_num=9",
         ),
     )
     assert "env.actions.navigation.show_rays=true" in command
     assert "env.actions.navigation.ray_show=true" not in command
     assert "training.play_env_num=9" in command
+    assert command[2] == "uniperceptive.scripts.eval_viser"
+
+
+def test_viser_draws_navigation_overlays_for_the_visible_envs(monkeypatch) -> None:
+    from unilab.visualization import viser_playback
+    from unisim.backend.base import DebugPrimitive
+    from unisim.visualization.debug_primitives import quat_from_z_axis
+
+    from uniperceptive.tasks.navigation.viser_overlays import navigation_viser_overlays
+
+    handles = {}
+
+    def add(name, *args, **kwargs):
+        del args
+        handles[name] = Mock(**kwargs)
+        return handles[name]
+
+    server = SimpleNamespace(
+        scene=SimpleNamespace(
+            add_icosphere=add, add_line_segments=add, add_point_cloud=add, add_grid=add
+        )
+    )
+    goal = DebugPrimitive(kind="sphere", pos=(3, 2, 0.25), size=(0.08,))
+    hit = DebugPrimitive(kind="sphere", pos=(1, 0, 0.8), size=(0.03,))
+    segment = DebugPrimitive(
+        kind="box",
+        pos=(0.5, 0, 0.8),
+        size=(0.005, 0.005, 0.5),
+        quat=quat_from_z_axis((1, 0, 0)),
+    )
+    getter = Mock(return_value=[None, [goal], None, [goal, hit, segment]])
+    env = SimpleNamespace(get_playback_debug_overlays=lambda: getter)
+    create_scenes = Mock(
+        side_effect=lambda *args, **kwargs: [
+            {"scene": Mock(_position_offset=np.zeros(3), _handles={}), "model": object()}
+        ]
+    )
+    monkeypatch.setattr(viser_playback, "_build_scene_entries", create_scenes)
+
+    with navigation_viser_overlays():
+        for mode, offset in (("all", [3, 0, 0]), ("single", [0, 0, 0])):
+            entries = viser_playback._build_scene_entries(
+                server,
+                env,
+                mode=mode,
+                selected_visible_idx=1,
+                visible_env_indices=np.array([1, 3]),
+                spacing=6,
+            )
+            scene = entries[0]["scene"]
+            scene.update(object())
+            marker = handles["/navigation_debug/env_3/goal"]
+            rays = handles["/navigation_debug/env_3/rays"]
+            hits = handles["/navigation_debug/env_3/hits"]
+            assert marker.visible and rays.visible and hits.visible
+            np.testing.assert_allclose(marker.position, np.array(goal.pos) + offset)
+            np.testing.assert_allclose(rays.position, offset)
+            np.testing.assert_allclose(
+                rays.points,
+                [[[0, 0, 0.8], [1, 0, 0.8]]],
+                atol=1e-6,
+            )
+            np.testing.assert_allclose(hits.points, [[1, 0, 0.8]])
+            if mode == "all":
+                assert not handles["/navigation_debug/env_1/rays"].visible
+            scene.close()
+            for handle in (marker, rays, hits):
+                handle.remove.assert_called_once()
+            handles.clear()
+
+    assert getter.call_count == 2
+    assert viser_playback._build_scene_entries is create_scenes
+
+
+@pytest.mark.parametrize("mode", ["all", "single"])
+def test_viser_centers_the_grid_and_hides_inactive_obstacles(mode) -> None:
+    import mujoco
+    from unilab.visualization import viser_playback
+
+    from uniperceptive.tasks.navigation.viser_overlays import navigation_viser_overlays
+
+    model = mujoco.MjModel.from_xml_string("""
+        <mujoco>
+          <worldbody>
+            <geom type="plane" size="0 0 0.05"/>
+            <geom type="sphere" size="0.15" pos="0 0 0.5"/>
+            <body mocap="true" name="obstacle" pos="2 0 0.2">
+              <geom type="box" size="0.15 0.15 0.2"/>
+            </body>
+          </worldbody>
+        </mujoco>
+    """)
+    env = SimpleNamespace(
+        get_playback_model=lambda _: model,
+        get_physics_state_layout=lambda: SimpleNamespace(nq=0, nv=0, nmocap=1),
+        play_capabilities=SimpleNamespace(supports_mocap_playback=False),
+        get_playback_debug_overlays=lambda: None,
+    )
+    handles = {}
+
+    def add(name, **kwargs):
+        handles[name] = Mock(**kwargs)
+        return handles[name]
+
+    server = SimpleNamespace(
+        atomic=nullcontext,
+        scene=Mock(add_grid=add, add_batched_meshes_simple=add, add_icosphere=add, add_box=add),
+    )
+    with navigation_viser_overlays():
+        (entry,) = viser_playback._build_scene_entries(
+            server,
+            env,
+            mode=mode,
+            selected_visible_idx=8,
+            visible_env_indices=np.arange(9),
+            spacing=6,
+        )
+
+        ground = handles["/navigation/ground"]
+        assert ground.width == ground.height == 24
+        assert ground.shadow_opacity == 0 and ground.plane_opacity == 1
+        if mode == "all":
+            for index, data in enumerate(entry["data"]):
+                data.mocap_pos[0, 2] = -10 if index % 2 else 0.2
+                mujoco.mj_forward(model, data)
+            entry["scene"].update(entry["data"])
+            robot_positions = handles["/mujoco/batch/geom/1"].batched_positions
+            np.testing.assert_allclose(
+                robot_positions[:, :2], [(x, y) for x in (-6, 0, 6) for y in (-6, 0, 6)]
+            )
+            np.testing.assert_array_equal(
+                handles["/mujoco/batch/geom/2"].batched_scales,
+                np.arange(9) % 2 == 0,
+            )
+            handles["/mujoco/batch/ground"].remove.assert_called_once()
+        else:
+            data = entry["data"]
+            data.mocap_pos[0, 2] = -10
+            mujoco.mj_forward(model, data)
+            entry["scene"].update(data)
+            assert handles["/mujoco/single/geom/1"].position == (0, 0, 0.5)
+            assert not handles["/mujoco/single/geom/2"].visible
+            handles["/mujoco/single/geom/0"].remove.assert_called_once()
+        entry["scene"].close()
+        ground.remove.assert_called_once()
 
 
 @pytest.mark.parametrize("backend", ["mujoco", "mjwarp"])
