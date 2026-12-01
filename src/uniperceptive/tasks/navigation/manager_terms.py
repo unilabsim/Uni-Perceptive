@@ -646,6 +646,15 @@ def make_navigation_env(
         **backend_kwargs,
     )
     try:
+        if backend_type == "mjwarp":
+            from mujoco_warp import OverflowType
+
+            model = backend.model
+            model.opt.warn_overflow &= ~int(OverflowType.LS_ITERATIONS)
+            # Warp specializes the solver kernel on this mask. Recapture
+            # UniSim 2.9's CUDA graphs so they use the updated kernel.
+            if backend._cuda_graph_enabled:
+                backend._initialize_cuda_graphs(model.qpos0.device)
         return NavigationManagerBasedEnv(cfg, backend, num_envs)
     except Exception:
         backend.cleanup_scene_assets()
