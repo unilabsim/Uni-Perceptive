@@ -28,5 +28,8 @@ data/
 .coacd_cache/
 .transform_cache/
 
+# Experiment notes (local only)
+docs/experiments/
+
 train_rsl_rl.log
 .DS_Store
