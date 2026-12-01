@@ -142,15 +142,6 @@ uv run python -m uniperceptive.scripts.migrate_core_run_config \
   logs/rsl_rl_ppo/G1NavigationRayCastUnitree/2026-11-04_04-08-58_mujoco
 ```
 
-A checkpoint that has weights and no `run_config.json` skips the contract check when `algo.load_run` is an absolute path:
-
-```bash
-CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
-  --algo ppo --task g1_navigation_raycast_unitree --sim mujoco -- \
-  training.play_steps=400 \
-  algo.load_run=/absolute/path/to/converted algo.checkpoint=5000
-```
-
 `play_ray_probe.py` draws the 16×32 distance image the policy actually sees during an interactive window. Close the window to stop.
 
 ## Results

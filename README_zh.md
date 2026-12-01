@@ -142,15 +142,6 @@ uv run python -m uniperceptive.scripts.migrate_core_run_config \
   logs/rsl_rl_ppo/G1NavigationRayCastUnitree/2026-11-04_04-08-58_mujoco
 ```
 
-只有权重、没有 `run_config.json` 的 checkpoint，在 `algo.load_run` 为绝对路径时会跳过契约检查：
-
-```bash
-CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
-  --algo ppo --task g1_navigation_raycast_unitree --sim mujoco -- \
-  training.play_steps=400 \
-  algo.load_run=/绝对路径/converted algo.checkpoint=5000
-```
-
 交互窗口里想看策略实际读到的 16×32 距离图，用 `play_ray_probe.py`。关掉窗口即停止。
 
 ## 结果
@@ -169,4 +160,3 @@ CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
 |---|---|---|
 | `model_4999.pt` | 已发布的 MJWarp 策略，第 4999 次迭代 | 下载后可按上面的命令直接评估 |
 | `model_4500.pt` | 本任务，run `2026-11-04_04-08-58_mujoco`，第 4500 次迭代 | 能加载，走向目标，绕开箱子；见上方 GIF |
-| `model_5000.pt` | 外部转换的 checkpoint | 能在同一场景里加载并 rollout |
