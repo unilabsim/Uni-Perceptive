@@ -96,7 +96,7 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
   training.no_play=true algo.num_envs=256 algo.max_iterations=5000
 ```
 
-MJWarp 在 GPU 上运行物理仿真和冻结的 Torch 低层策略。日志和 checkpoint 写到 `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<时间戳>_mjwarp/`。一次 PPO 采样是 24 个 0.1 秒决策（2.4 秒）。首次安装后可以先短跑检查：
+MJWarp 在 GPU 上运行物理仿真和冻结的 Torch 低层策略。日志和 checkpoint 写到 `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<时间戳>_mjwarp/`。首次安装后可以先短跑检查：
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
@@ -123,9 +123,9 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive eval \
   env.actions.navigation.show_rays=true
 ```
 
-视频写入 `checkpoints/g1_navigation_mjwarp/play_video.mp4`，包含策略回放、红色目标点和绿色射线命中。评估默认显示一个环境，显示间距为 12 米。如需九宫格，添加 `training.play_env_num=9 training.render_spacing=12`。`ray_show` 也可作为 `show_rays` 的别名。
+视频写入 `checkpoints/g1_navigation_mjwarp/play_video.mp4`，包含策略回放、红色目标点和绿色射线命中。评估默认显示一个环境，显示间距为 6 米。如需九宫格，添加 `training.play_env_num=9 training.render_spacing=6`。`ray_show` 也可作为 `show_rays` 的别名。
 
-无桌面的 NVIDIA 服务器录像时先设置 `MUJOCO_GL=egl`。需要交互窗口时，将 `training.play_render_mode=record` 改成 `training.play_render_mode=interactive`。浏览器回放使用 `training.play_render_mode=viser`。
+需要交互窗口时，将 `training.play_render_mode=record` 改成 `training.play_render_mode=interactive`。浏览器回放使用 `training.play_render_mode=viser`。
 
 评估自己最新一次训练得到的 checkpoint：
 

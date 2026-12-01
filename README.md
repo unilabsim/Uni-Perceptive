@@ -1,15 +1,10 @@
-<h1 align="center">UniPerceptive</h1>
+# UniPerceptive
 
-<h3 align="center">Unitree G1 perceptive navigation on UniLab</h3>
+### Unitree G1 perceptive navigation on UniLab
 
-<p align="center">Languages: English | <a href="README_zh.md">简体中文</a></p>
+Languages: English | [简体中文](README_zh.md)
 
-<p align="center">
-  <a href="https://pypi.org/project/unilab/"><img src="https://img.shields.io/pypi/v/unilab" alt="UniLab PyPI"></a>
-  <a href="#highlights"><img src="https://img.shields.io/badge/scan-16%C3%9732%20rays-blue" alt="16 by 32 rays"></a>
-  <a href="#highlights"><img src="https://img.shields.io/badge/action-base%20velocity-green" alt="base velocity"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0 License"></a>
-</p>
+![UniLab PyPI](https://img.shields.io/pypi/v/unilab)![16 by 32 rays](https://img.shields.io/badge/scan-16%C3%9732%20rays-blue)![base velocity](https://img.shields.io/badge/action-base%20velocity-green)![Apache-2.0 License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 UniPerceptive is a perceptive-navigation task for the Unitree G1 on **UniLab**, with **MuJoCo Warp (GPU)** and **MuJoCo (CPU)** simulation. A PPO policy reads a torso ray scan and outputs a 3-D base-velocity command. The frozen official Unitree locomotion policy tracks that command with 29 joint targets, using native Torch on the GPU or ONNX Runtime on the CPU.
 
@@ -19,11 +14,9 @@ UniPerceptive is a perceptive-navigation task for the Unitree G1 on **UniLab**, 
 - **The scan is the observation**: 16×32 rays sit on the torso, stay aligned with yaw, pitch down 15°, and reach 3 m. They hit the floor and the obstacle boxes. Normalized distances are part of the actor input. Playback draws those hits and the goal marker from the same scan.
 - **The episode is manager terms**: each reset samples a goal and places three boxes. Progress, arrival, collision, falling, time, and command smoothness are separate reward terms. Success, collision, and falling end the episode. `uniperceptive train` and `uniperceptive eval` run this task on UniLab.
 
-<p align="center">
-  <img src="docs/assets/navigation_play.gif" alt="G1 walking through orange obstacle boxes" width="95%">
-</p>
+![G1 walking through orange obstacle boxes](docs/assets/navigation_play.gif)
 
-<p align="center"><em>MuJoCo playback of the iteration-4500 policy. Orange boxes are obstacles, red markers are goals, and the green scan is the torso raycaster.</em></p>
+*MuJoCo playback of the iteration-4500 policy. Orange boxes are obstacles, red markers are goals, and the green scan is the torso raycaster.*
 
 The low-level graph is the official Unitree G1 velocity ONNX (`policy.onnx` + `deploy.yaml`) and is not trained here.
 
@@ -96,7 +89,7 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
   training.no_play=true algo.num_envs=256 algo.max_iterations=5000
 ```
 
-MJWarp runs physics and the frozen Torch locomotion policy on the GPU. Logs and checkpoints are written to `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<timestamp>_mjwarp/`. The PPO rollout is 24 decisions of 0.1 s (2.4 s). For a short installation check:
+MJWarp runs physics and the frozen Torch locomotion policy on the GPU. Logs and checkpoints are written to `logs/rsl_rl_ppo/G1NavigationRayCastUnitree/<timestamp>_mjwarp/`. For a short installation check:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive train \
@@ -125,7 +118,7 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive eval \
 
 This records `checkpoints/g1_navigation_mjwarp/play_video.mp4` with the policy, red goals, and green ray hits. Evaluation defaults to one environment with 6 m display spacing. For a nine-environment grid, add `training.play_env_num=9 training.render_spacing=6`. The CLI also accepts `ray_show` as an alias for `show_rays`.
 
-On a headless NVIDIA machine, set `MUJOCO_GL=egl` before recording. For an interactive window, replace `training.play_render_mode=record` with `training.play_render_mode=interactive`. Browser playback uses `training.play_render_mode=viser`.
+For an interactive window, replace `training.play_render_mode=record` with `training.play_render_mode=interactive`. Browser playback uses `training.play_render_mode=viser`.
 
 To evaluate your newest training checkpoint:
 
@@ -146,5 +139,3 @@ Three archived server runs each trained G1 raycast navigation for **5,000 PPO it
 The late-training success fractions were **99.96% / 99.09% / 98.38%** for InstinctMJ / MuJoCo / MJWarp, computed from termination counters after iteration 4,500. The plots below show recorded return, action standard deviation, throughput, and episode length.
 
 ![G1 navigation training curves from three archived TensorBoard runs](docs/assets/navigation_training_curves.png)
-
-
