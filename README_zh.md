@@ -147,7 +147,7 @@ uv run python -m uniperceptive.scripts.migrate_core_run_config \
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
   --algo ppo --task g1_navigation_raycast_unitree --sim mujoco -- \
-  training.play_only=true training.play_steps=400 \
+  training.play_steps=400 \
   algo.load_run=/绝对路径/converted algo.checkpoint=5000
 ```
 

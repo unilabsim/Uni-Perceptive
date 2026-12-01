@@ -123,7 +123,7 @@ CUDA_VISIBLE_DEVICES=0 uv run --locked uniperceptive eval \
   env.actions.navigation.show_rays=true
 ```
 
-This records `checkpoints/g1_navigation_mjwarp/play_video.mp4` with the policy, red goals, and green ray hits. Evaluation defaults to one environment with 12 m display spacing. For a nine-environment grid, add `training.play_env_num=9 training.render_spacing=12`. The CLI also accepts `ray_show` as an alias for `show_rays`.
+This records `checkpoints/g1_navigation_mjwarp/play_video.mp4` with the policy, red goals, and green ray hits. Evaluation defaults to one environment with 6 m display spacing. For a nine-environment grid, add `training.play_env_num=9 training.render_spacing=6`. The CLI also accepts `ray_show` as an alias for `show_rays`.
 
 On a headless NVIDIA machine, set `MUJOCO_GL=egl` before recording. For an interactive window, replace `training.play_render_mode=record` with `training.play_render_mode=interactive`. Browser playback uses `training.play_render_mode=viser`.
 
@@ -147,7 +147,7 @@ A checkpoint that has weights and no `run_config.json` skips the contract check 
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run uniperceptive eval \
   --algo ppo --task g1_navigation_raycast_unitree --sim mujoco -- \
-  training.play_only=true training.play_steps=400 \
+  training.play_steps=400 \
   algo.load_run=/absolute/path/to/converted algo.checkpoint=5000
 ```
 
@@ -163,10 +163,4 @@ The late-training success fractions were **99.96% / 99.09% / 98.38%** for Instin
 
 ![G1 navigation training curves from three archived TensorBoard runs](docs/assets/navigation_training_curves.png)
 
-### Playback checks
 
-| checkpoint | origin | what was checked |
-|---|---|---|
-| `model_4999.pt` | released MJWarp policy, iteration 4999 | downloadable policy and run contract for the commands above |
-| `model_4500.pt` | this task, run `2026-11-04_04-08-58_mujoco`, iteration 4500 | loads, walks toward goals, steps around boxes; GIF above |
-| `model_5000.pt` | converted external checkpoint | loads and rolls out on the same scene |
